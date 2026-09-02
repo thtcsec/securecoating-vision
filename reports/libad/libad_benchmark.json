@@ -35,29 +35,38 @@
   "official_protocol_complete": false,
   "paper_comparability_blockers": [
     "The local feature backbone is numpy_patch_descriptor, not the authors' official DINOv3 implementation",
-    "No official external baseline runner/weight hash is recorded by this harness"
+    "No official external baseline runner/weight hash is recorded by this harness",
+    "Official evenrose/LIBAD code may be present; this harness still scores with the local numpy adapter"
   ],
+  "official_code": {
+    "present": true,
+    "path": "third_party/evenrose-libad",
+    "url": "https://github.com/evenrose/LIBAD.git",
+    "commit": "8f98f2ebde63cd45660e58d6413f5ccd638966f4",
+    "runnable_as_paper_baseline": false,
+    "note": "evenrose/LIBAD belongs to Sui et al. Presence of their source does not make this repository's numpy adapter comparable to the published table."
+  },
   "experiments": {
     "unimodal_vis": {
       "academic": {
         "auroc": {
-          "mean": 0.7805555555555556,
-          "std": 0.06573421981221797,
+          "mean": 0.7944444444444444,
+          "std": 0.07075915990571406,
           "n": 10
         },
         "aupr": {
-          "mean": 0.8716582491582491,
-          "std": 0.03558742311904147,
+          "mean": 0.8776599326599326,
+          "std": 0.03752348116039036,
           "n": 10
         },
         "f1_max": {
-          "mean": 0.8284848484848485,
-          "std": 0.044609427482361255,
+          "mean": 0.8308658008658009,
+          "std": 0.04552300211645062,
           "n": 10
         },
         "fpr95": {
-          "mean": 0.8666666666666668,
-          "std": 0.10540925533894598,
+          "mean": 0.8,
+          "std": 0.20487876571761976,
           "n": 10
         }
       },
@@ -67,23 +76,23 @@
     "unimodal_xray_l": {
       "academic": {
         "auroc": {
-          "mean": 0.7875,
-          "std": 0.0955656935477619,
+          "mean": 0.7902777777777779,
+          "std": 0.09223309842157773,
           "n": 10
         },
         "aupr": {
-          "mean": 0.8709259259259261,
-          "std": 0.04673854679299694,
+          "mean": 0.8739983164983165,
+          "std": 0.04656914124453225,
           "n": 10
         },
         "f1_max": {
-          "mean": 0.81995670995671,
-          "std": 0.03696025035521059,
+          "mean": 0.8275324675324676,
+          "std": 0.046531460481350255,
           "n": 10
         },
         "fpr95": {
-          "mean": 0.7333333333333333,
-          "std": 0.2744242007828549,
+          "mean": 0.7666666666666666,
+          "std": 0.2629368792488718,
           "n": 10
         }
       },
@@ -148,28 +157,28 @@
           "n": 10
         },
         "n_pass": {
-          "mean": 3.5,
-          "std": 2.068278940998476,
+          "mean": 3.2,
+          "std": 1.9321835661585918,
           "n": 10
         },
         "n_reject": {
-          "mean": 8.3,
-          "std": 1.8287822299126937,
+          "mean": 7.4,
+          "std": 1.7126976771553504,
           "n": 10
         },
         "n_hold": {
-          "mean": 0.2,
-          "std": 0.42163702135578396,
+          "mean": 1.4,
+          "std": 0.9660917830792959,
           "n": 10
         },
         "automatic_decision_coverage": {
-          "mean": 0.9833333333333332,
-          "std": 0.03513641844631534,
+          "mean": 0.8833333333333332,
+          "std": 0.0805076485899413,
           "n": 10
         },
         "hold_rate": {
-          "mean": 0.016666666666666666,
-          "std": 0.03513641844631533,
+          "mean": 0.11666666666666667,
+          "std": 0.08050764858994132,
           "n": 10
         },
         "escape_rate": {
@@ -178,8 +187,8 @@
           "n": 10
         },
         "selective_risk": {
-          "mean": 0.2068181818181818,
-          "std": 0.17168188882914728,
+          "mean": 0.1630808080808081,
+          "std": 0.1490518903163259,
           "n": 10
         },
         "n_escape": {
@@ -188,8 +197,8 @@
           "n": 10
         },
         "n_auto_errors": {
-          "mean": 2.4,
-          "std": 1.9550504398153574,
+          "mean": 1.7,
+          "std": 1.567021236472421,
           "n": 10
         }
       }
@@ -206,24 +215,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7777777777777778,
-          "aupr": 0.8617424242424243,
+          "auroc": 0.75,
+          "aupr": 0.8501683501683501,
           "f1_max": 0.8,
           "fpr95": 0.8333333333333334
         },
-        "operating_threshold": 3.338830663335031,
-        "latency_ms_split": 346.02140000788495,
+        "operating_threshold": 2.0483174094818595,
+        "latency_ms_split": 527.0768000045791,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             }
           }
@@ -238,24 +248,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.8333333333333334,
-          "aupr": 0.8964646464646464,
-          "f1_max": 0.8333333333333334,
-          "fpr95": 0.8333333333333334
+          "auroc": 0.9166666666666666,
+          "aupr": 0.9305555555555556,
+          "f1_max": 0.8571428571428571,
+          "fpr95": 0.3333333333333333
         },
-        "operating_threshold": 2.229845897436275,
-        "latency_ms_split": 338.7448000139557,
+        "operating_threshold": 1.4142136425917258,
+        "latency_ms_split": 739.283400005661,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             }
           }
@@ -270,24 +281,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.9027777777777778,
+          "auroc": 0.8888888888888888,
           "aupr": 0.9333333333333333,
           "f1_max": 0.9090909090909091,
           "fpr95": 0.6666666666666666
         },
-        "operating_threshold": 2.9480838695269767,
-        "latency_ms_split": 323.22520000161603,
+        "operating_threshold": 1.788604157462081,
+        "latency_ms_split": 1214.0016999910586,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             }
           }
@@ -302,24 +314,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7777777777777778,
-          "aupr": 0.8617424242424243,
+          "auroc": 0.8055555555555556,
+          "aupr": 0.8708333333333333,
           "f1_max": 0.8,
-          "fpr95": 0.8333333333333334
+          "fpr95": 0.6666666666666666
         },
-        "operating_threshold": 3.141640707719777,
-        "latency_ms_split": 322.4502000375651,
+        "operating_threshold": 1.8982108903951924,
+        "latency_ms_split": 1135.6343000079505,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             }
           }
@@ -339,19 +352,20 @@
           "f1_max": 0.8333333333333334,
           "fpr95": 1.0
         },
-        "operating_threshold": 3.8373468794430687,
-        "latency_ms_split": 326.67809998383746,
+        "operating_threshold": 2.4793595595586044,
+        "latency_ms_split": 1063.8298999983817,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             }
           }
@@ -366,24 +380,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7222222222222222,
-          "aupr": 0.8409090909090908,
+          "auroc": 0.75,
+          "aupr": 0.8501683501683501,
           "f1_max": 0.8,
           "fpr95": 0.8333333333333334
         },
-        "operating_threshold": 3.123368935900796,
-        "latency_ms_split": 316.18630001321435,
+        "operating_threshold": 1.7921508546518192,
+        "latency_ms_split": 1264.0936000389047,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012448778143152595,
               "method": "density_fps"
             }
           }
@@ -398,24 +413,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7222222222222222,
-          "aupr": 0.8409090909090908,
+          "auroc": 0.6944444444444444,
+          "aupr": 0.8333333333333333,
           "f1_max": 0.8,
-          "fpr95": 0.8333333333333334
+          "fpr95": 1.0
         },
-        "operating_threshold": 2.8873112202701834,
-        "latency_ms_split": 331.6795999999158,
+        "operating_threshold": 1.9274292663343573,
+        "latency_ms_split": 1255.2288000006229,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             }
           }
@@ -430,24 +446,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.75,
-          "aupr": 0.8501683501683501,
+          "auroc": 0.7777777777777778,
+          "aupr": 0.8617424242424243,
           "f1_max": 0.8,
           "fpr95": 0.8333333333333334
         },
-        "operating_threshold": 4.692883672053509,
-        "latency_ms_split": 328.2253000070341,
+        "operating_threshold": 2.812070065015477,
+        "latency_ms_split": 1193.007200025022,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             }
           }
@@ -462,24 +479,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.6805555555555556,
-          "aupr": 0.8257575757575757,
+          "auroc": 0.7222222222222222,
+          "aupr": 0.8409090909090908,
           "f1_max": 0.8,
-          "fpr95": 1.0
+          "fpr95": 0.8333333333333334
         },
-        "operating_threshold": 2.0960984464538854,
-        "latency_ms_split": 324.82829998480156,
+        "operating_threshold": 1.229833167899498,
+        "latency_ms_split": 905.8148000040092,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             }
           }
@@ -499,19 +517,20 @@
           "f1_max": 0.9090909090909091,
           "fpr95": 1.0
         },
-        "operating_threshold": 3.2368011938788794,
-        "latency_ms_split": 326.3818999985233,
+        "operating_threshold": 1.8204927870697576,
+        "latency_ms_split": 1323.7860000226647,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             }
           }
@@ -528,24 +547,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.75,
-          "aupr": 0.8501683501683501,
+          "auroc": 0.7777777777777778,
+          "aupr": 0.8592592592592593,
           "f1_max": 0.8,
-          "fpr95": 0.8333333333333334
+          "fpr95": 0.6666666666666666
         },
-        "operating_threshold": 2.100219832505563,
-        "latency_ms_split": 154.1904000332579,
+        "operating_threshold": 2.041589785683229,
+        "latency_ms_split": 275.0753000145778,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.001291870721615851,
+              "reference_score": 0.00140232004923746,
               "method": "density_fps"
             }
           }
@@ -560,24 +580,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.6944444444444444,
-          "aupr": 0.8333333333333333,
+          "auroc": 0.6666666666666666,
+          "aupr": 0.8257575757575757,
           "f1_max": 0.8,
           "fpr95": 1.0
         },
-        "operating_threshold": 1.788227275826859,
-        "latency_ms_split": 145.3594000195153,
+        "operating_threshold": 1.7347304309596203,
+        "latency_ms_split": 636.3542000181042,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013145420234650373,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             }
           }
@@ -597,17 +618,18 @@
           "f1_max": 0.8571428571428571,
           "fpr95": 0.3333333333333333
         },
-        "operating_threshold": 1.7544003628675133,
-        "latency_ms_split": 146.97080000769347,
+        "operating_threshold": 1.8948460051066809,
+        "latency_ms_split": 638.682599994354,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
               "reference_score": 0.0013810679083690047,
               "method": "density_fps"
@@ -624,24 +646,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7777777777777778,
-          "aupr": 0.8592592592592593,
+          "auroc": 0.8055555555555556,
+          "aupr": 0.8708333333333333,
           "f1_max": 0.8,
           "fpr95": 0.6666666666666666
         },
-        "operating_threshold": 2.0596028292763067,
-        "latency_ms_split": 147.71099999779835,
+        "operating_threshold": 2.0426929717423135,
+        "latency_ms_split": 540.2144999825396,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013591406168416142,
+              "reference_score": 0.00140232004923746,
               "method": "density_fps"
             }
           }
@@ -656,24 +679,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7361111111111112,
-          "aupr": 0.8425925925925926,
+          "auroc": 0.6944444444444444,
+          "aupr": 0.8333333333333333,
           "f1_max": 0.8,
           "fpr95": 1.0
         },
-        "operating_threshold": 1.8089158962152383,
-        "latency_ms_split": 151.18400001665577,
+        "operating_threshold": 1.824995218386339,
+        "latency_ms_split": 694.3680999684148,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013810679083690047,
+              "reference_score": 0.0013591406168416142,
               "method": "density_fps"
             }
           }
@@ -688,22 +712,23 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7777777777777778,
-          "aupr": 0.8592592592592593,
+          "auroc": 0.7638888888888888,
+          "aupr": 0.8541666666666667,
           "f1_max": 0.8,
-          "fpr95": 0.6666666666666666
+          "fpr95": 1.0
         },
-        "operating_threshold": 2.01721446122974,
-        "latency_ms_split": 144.006599963177,
+        "operating_threshold": 1.942217797733441,
+        "latency_ms_split": 407.49110002070665,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
               "reference_score": 0.0013372133253142238,
               "method": "density_fps"
@@ -720,22 +745,23 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.8888888888888888,
-          "aupr": 0.9166666666666666,
-          "f1_max": 0.8333333333333334,
-          "fpr95": 0.5
+          "auroc": 0.9444444444444444,
+          "aupr": 0.9583333333333334,
+          "f1_max": 0.9090909090909091,
+          "fpr95": 0.3333333333333333
         },
-        "operating_threshold": 1.3296846430500777,
-        "latency_ms_split": 146.60519995959476,
+        "operating_threshold": 1.5233285273083887,
+        "latency_ms_split": 593.5316000250168,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
               "reference_score": 0.0013591406168416142,
               "method": "density_fps"
@@ -752,24 +778,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.7083333333333334,
-          "aupr": 0.8333333333333333,
+          "auroc": 0.7222222222222222,
+          "aupr": 0.8425925925925926,
           "f1_max": 0.8,
           "fpr95": 1.0
         },
-        "operating_threshold": 1.9836666758316048,
-        "latency_ms_split": 146.3649999932386,
+        "operating_threshold": 2.0747678985602866,
+        "latency_ms_split": 548.5809000092559,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013591406168416142,
+              "reference_score": 0.0013145420234650373,
               "method": "density_fps"
             }
           }
@@ -784,24 +811,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.6805555555555556,
-          "aupr": 0.8257575757575757,
+          "auroc": 0.75,
+          "aupr": 0.8409090909090908,
           "f1_max": 0.8,
-          "fpr95": 1.0
+          "fpr95": 0.8333333333333334
         },
-        "operating_threshold": 2.1518504617940586,
-        "latency_ms_split": 155.3008999908343,
+        "operating_threshold": 2.2342923027626127,
+        "latency_ms_split": 563.3762999786995,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013145420234650373,
+              "reference_score": 0.0013591406168416142,
               "method": "density_fps"
             }
           }
@@ -816,24 +844,25 @@
         "n_val": 4,
         "n_test": 12,
         "academic": {
-          "auroc": 0.9444444444444444,
-          "aupr": 0.9583333333333334,
+          "auroc": 0.8611111111111112,
+          "aupr": 0.9242424242424243,
           "f1_max": 0.9090909090909091,
-          "fpr95": 0.3333333333333333
+          "fpr95": 0.8333333333333334
         },
-        "operating_threshold": 1.4020017055986949,
-        "latency_ms_split": 146.15719998255372,
+        "operating_threshold": 1.709022437062397,
+        "latency_ms_split": 622.6420999737456,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013810679083690047,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             }
           }
@@ -855,25 +884,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.338830663335031,
-        "latency_ms_split": 485.6413999805227,
+        "operating_threshold": 2.125957964597841,
+        "latency_ms_split": 810.0443000439554,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.001291870721615851,
+              "reference_score": 0.00140232004923746,
               "method": "density_fps"
             }
           }
@@ -893,25 +923,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 2.229845897436275,
-        "latency_ms_split": 465.2957000071183,
+        "operating_threshold": 1.7347304309596203,
+        "latency_ms_split": 1899.3163999984972,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013145420234650373,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             }
           }
@@ -931,23 +962,24 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 2.9480838695269767,
-        "latency_ms_split": 469.327200029511,
+        "operating_threshold": 1.9861976512932378,
+        "latency_ms_split": 1875.3081999602728,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
               "reference_score": 0.0013810679083690047,
               "method": "density_fps"
@@ -969,25 +1001,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.141640707719777,
-        "latency_ms_split": 468.31220004241914,
+        "operating_threshold": 2.1302120603976316,
+        "latency_ms_split": 1518.2909000432119,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013591406168416142,
+              "reference_score": 0.00140232004923746,
               "method": "density_fps"
             }
           }
@@ -1007,25 +1040,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.8373468794430687,
-        "latency_ms_split": 482.61980002280325,
+        "operating_threshold": 2.4793595595586044,
+        "latency_ms_split": 1890.3593000140972,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013810679083690047,
+              "reference_score": 0.0013591406168416142,
               "method": "density_fps"
             }
           }
@@ -1045,23 +1079,24 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.123368935900796,
-        "latency_ms_split": 468.97960000205785,
+        "operating_threshold": 1.9976136458263507,
+        "latency_ms_split": 1798.624999995809,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012448778143152595,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
               "reference_score": 0.0013372133253142238,
               "method": "density_fps"
@@ -1083,23 +1118,24 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 2.8873112202701834,
-        "latency_ms_split": 467.03689999412745,
+        "operating_threshold": 1.9274292663343573,
+        "latency_ms_split": 1900.019099994097,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
               "reference_score": 0.0013591406168416142,
               "method": "density_fps"
@@ -1121,25 +1157,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 4.692883672053509,
-        "latency_ms_split": 477.289300004486,
+        "operating_threshold": 2.812070065015477,
+        "latency_ms_split": 1781.1584000010043,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013591406168416142,
+              "reference_score": 0.0013145420234650373,
               "method": "density_fps"
             }
           }
@@ -1159,25 +1196,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 2.6377191553983654,
-        "latency_ms_split": 470.4724000184797,
+        "operating_threshold": 2.2342923027626127,
+        "latency_ms_split": 1470.5100999563,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013145420234650373,
+              "reference_score": 0.0013591406168416142,
               "method": "density_fps"
             }
           }
@@ -1197,25 +1235,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.2368011938788794,
-        "latency_ms_split": 469.0301999798976,
+        "operating_threshold": 1.9320169190794216,
+        "latency_ms_split": 1909.2494999640621,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013810679083690047,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             }
           }
@@ -1237,25 +1276,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.338830663335031,
-        "latency_ms_split": 478.24450000189245,
+        "operating_threshold": 2.125957964597841,
+        "latency_ms_split": 796.3198000215925,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.001291870721615851,
+              "reference_score": 0.00140232004923746,
               "method": "density_fps"
             }
           }
@@ -1263,14 +1303,14 @@
         "industrial": {
           "n": 12,
           "n_pass": 2,
-          "n_reject": 10,
-          "n_hold": 0,
-          "automatic_decision_coverage": 1.0,
-          "hold_rate": 0.0,
+          "n_reject": 9,
+          "n_hold": 1,
+          "automatic_decision_coverage": 0.9166666666666666,
+          "hold_rate": 0.08333333333333333,
           "escape_rate": 0.0,
-          "selective_risk": 0.3333333333333333,
+          "selective_risk": 0.2727272727272727,
           "n_escape": 0,
-          "n_auto_errors": 4
+          "n_auto_errors": 3
         }
       },
       {
@@ -1287,25 +1327,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 2.229845897436275,
-        "latency_ms_split": 482.59499995037913,
+        "operating_threshold": 1.7347304309596203,
+        "latency_ms_split": 1847.2872999846004,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013145420234650373,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             }
           }
@@ -1337,23 +1378,24 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 2.9480838695269767,
-        "latency_ms_split": 466.8280999758281,
+        "operating_threshold": 1.9861976512932378,
+        "latency_ms_split": 1698.4789000125602,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
               "reference_score": 0.0013810679083690047,
               "method": "density_fps"
@@ -1362,15 +1404,15 @@
         },
         "industrial": {
           "n": 12,
-          "n_pass": 5,
-          "n_reject": 7,
-          "n_hold": 0,
-          "automatic_decision_coverage": 1.0,
-          "hold_rate": 0.0,
+          "n_pass": 4,
+          "n_reject": 6,
+          "n_hold": 2,
+          "automatic_decision_coverage": 0.8333333333333334,
+          "hold_rate": 0.16666666666666666,
           "escape_rate": 0.0,
-          "selective_risk": 0.08333333333333333,
+          "selective_risk": 0.2,
           "n_escape": 0,
-          "n_auto_errors": 1
+          "n_auto_errors": 2
         }
       },
       {
@@ -1387,25 +1429,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.141640707719777,
-        "latency_ms_split": 478.4322999767028,
+        "operating_threshold": 2.1302120603976316,
+        "latency_ms_split": 1660.9214000054635,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013591406168416142,
+              "reference_score": 0.00140232004923746,
               "method": "density_fps"
             }
           }
@@ -1413,14 +1456,14 @@
         "industrial": {
           "n": 12,
           "n_pass": 4,
-          "n_reject": 8,
-          "n_hold": 0,
-          "automatic_decision_coverage": 1.0,
-          "hold_rate": 0.0,
+          "n_reject": 6,
+          "n_hold": 2,
+          "automatic_decision_coverage": 0.8333333333333334,
+          "hold_rate": 0.16666666666666666,
           "escape_rate": 0.0,
-          "selective_risk": 0.16666666666666666,
+          "selective_risk": 0.0,
           "n_escape": 0,
-          "n_auto_errors": 2
+          "n_auto_errors": 0
         }
       },
       {
@@ -1437,25 +1480,179 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.8373468794430687,
-        "latency_ms_split": 480.2473000017926,
+        "operating_threshold": 2.4793595595586044,
+        "latency_ms_split": 1832.4553000275046,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
+              "reference_score": 0.0012683742679655552,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013810679083690047,
+              "reference_score": 0.0013591406168416142,
+              "method": "density_fps"
+            }
+          }
+        },
+        "industrial": {
+          "n": 12,
+          "n_pass": 5,
+          "n_reject": 6,
+          "n_hold": 1,
+          "automatic_decision_coverage": 0.9166666666666666,
+          "hold_rate": 0.08333333333333333,
+          "escape_rate": 0.0,
+          "selective_risk": 0.0,
+          "n_escape": 0,
+          "n_auto_errors": 0
+        }
+      },
+      {
+        "seed": 5021,
+        "experiment": "securecoating_gate",
+        "split_source": "protocol_fixture",
+        "comparable_to_paper": false,
+        "n_train": 12,
+        "n_val": 4,
+        "n_test": 12,
+        "academic": {
+          "auroc": 1.0,
+          "aupr": 1.0,
+          "f1_max": 1.0,
+          "fpr95": 0.0
+        },
+        "operating_threshold": 1.9976136458263507,
+        "latency_ms_split": 1707.3623999604024,
+        "scorer_provenance": {
+          "algorithm_family": "memory-bank nearest-neighbor",
+          "coreset_method": "density_fps",
+          "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
+          "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
+          "late_fusion": "max of modality-normalized image scores",
+          "memories": {
+            "vis": {
+              "n_memory": 256,
+              "n_train_patches": 1176,
+              "reference_score": 0.0012448778143152595,
+              "method": "density_fps"
+            },
+            "xray_l": {
+              "n_memory": 256,
+              "n_train_patches": 588,
+              "reference_score": 0.0013372133253142238,
+              "method": "density_fps"
+            }
+          }
+        },
+        "industrial": {
+          "n": 12,
+          "n_pass": 0,
+          "n_reject": 10,
+          "n_hold": 2,
+          "automatic_decision_coverage": 0.8333333333333334,
+          "hold_rate": 0.16666666666666666,
+          "escape_rate": 0.0,
+          "selective_risk": 0.4,
+          "n_escape": 0,
+          "n_auto_errors": 4
+        }
+      },
+      {
+        "seed": 5678,
+        "experiment": "securecoating_gate",
+        "split_source": "protocol_fixture",
+        "comparable_to_paper": false,
+        "n_train": 12,
+        "n_val": 4,
+        "n_test": 12,
+        "academic": {
+          "auroc": 1.0,
+          "aupr": 1.0,
+          "f1_max": 1.0,
+          "fpr95": 0.0
+        },
+        "operating_threshold": 1.9274292663343573,
+        "latency_ms_split": 1941.96369999554,
+        "scorer_provenance": {
+          "algorithm_family": "memory-bank nearest-neighbor",
+          "coreset_method": "density_fps",
+          "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
+          "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
+          "late_fusion": "max of modality-normalized image scores",
+          "memories": {
+            "vis": {
+              "n_memory": 256,
+              "n_train_patches": 1176,
+              "reference_score": 0.001291870721615851,
+              "method": "density_fps"
+            },
+            "xray_l": {
+              "n_memory": 256,
+              "n_train_patches": 588,
+              "reference_score": 0.0013591406168416142,
+              "method": "density_fps"
+            }
+          }
+        },
+        "industrial": {
+          "n": 12,
+          "n_pass": 3,
+          "n_reject": 6,
+          "n_hold": 3,
+          "automatic_decision_coverage": 0.75,
+          "hold_rate": 0.25,
+          "escape_rate": 0.0,
+          "selective_risk": 0.1111111111111111,
+          "n_escape": 0,
+          "n_auto_errors": 1
+        }
+      },
+      {
+        "seed": 6234,
+        "experiment": "securecoating_gate",
+        "split_source": "protocol_fixture",
+        "comparable_to_paper": false,
+        "n_train": 12,
+        "n_val": 4,
+        "n_test": 12,
+        "academic": {
+          "auroc": 1.0,
+          "aupr": 1.0,
+          "f1_max": 1.0,
+          "fpr95": 0.0
+        },
+        "operating_threshold": 2.812070065015477,
+        "latency_ms_split": 1709.5358000369743,
+        "scorer_provenance": {
+          "algorithm_family": "memory-bank nearest-neighbor",
+          "coreset_method": "density_fps",
+          "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
+          "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
+          "late_fusion": "max of modality-normalized image scores",
+          "memories": {
+            "vis": {
+              "n_memory": 256,
+              "n_train_patches": 1176,
+              "reference_score": 0.0012683742679655552,
+              "method": "density_fps"
+            },
+            "xray_l": {
+              "n_memory": 256,
+              "n_train_patches": 588,
+              "reference_score": 0.0013145420234650373,
               "method": "density_fps"
             }
           }
@@ -1474,156 +1671,6 @@
         }
       },
       {
-        "seed": 5021,
-        "experiment": "securecoating_gate",
-        "split_source": "protocol_fixture",
-        "comparable_to_paper": false,
-        "n_train": 12,
-        "n_val": 4,
-        "n_test": 12,
-        "academic": {
-          "auroc": 1.0,
-          "aupr": 1.0,
-          "f1_max": 1.0,
-          "fpr95": 0.0
-        },
-        "operating_threshold": 3.123368935900796,
-        "latency_ms_split": 475.0388999818824,
-        "scorer_provenance": {
-          "algorithm_family": "memory-bank nearest-neighbor",
-          "coreset_method": "density_fps",
-          "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
-          "feature_backbone": "numpy_patch_descriptor",
-          "late_fusion": "max of modality-normalized image scores",
-          "memories": {
-            "vis": {
-              "n_memory": 294,
-              "n_train_patches": 1176,
-              "reference_score": 0.0006905339541845024,
-              "method": "density_fps"
-            },
-            "xray_l": {
-              "n_memory": 147,
-              "n_train_patches": 588,
-              "reference_score": 0.0013372133253142238,
-              "method": "density_fps"
-            }
-          }
-        },
-        "industrial": {
-          "n": 12,
-          "n_pass": 1,
-          "n_reject": 10,
-          "n_hold": 1,
-          "automatic_decision_coverage": 0.9166666666666666,
-          "hold_rate": 0.08333333333333333,
-          "escape_rate": 0.0,
-          "selective_risk": 0.45454545454545453,
-          "n_escape": 0,
-          "n_auto_errors": 5
-        }
-      },
-      {
-        "seed": 5678,
-        "experiment": "securecoating_gate",
-        "split_source": "protocol_fixture",
-        "comparable_to_paper": false,
-        "n_train": 12,
-        "n_val": 4,
-        "n_test": 12,
-        "academic": {
-          "auroc": 1.0,
-          "aupr": 1.0,
-          "f1_max": 1.0,
-          "fpr95": 0.0
-        },
-        "operating_threshold": 2.8873112202701834,
-        "latency_ms_split": 483.2555000321008,
-        "scorer_provenance": {
-          "algorithm_family": "memory-bank nearest-neighbor",
-          "coreset_method": "density_fps",
-          "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
-          "feature_backbone": "numpy_patch_descriptor",
-          "late_fusion": "max of modality-normalized image scores",
-          "memories": {
-            "vis": {
-              "n_memory": 294,
-              "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
-              "method": "density_fps"
-            },
-            "xray_l": {
-              "n_memory": 147,
-              "n_train_patches": 588,
-              "reference_score": 0.0013591406168416142,
-              "method": "density_fps"
-            }
-          }
-        },
-        "industrial": {
-          "n": 12,
-          "n_pass": 4,
-          "n_reject": 8,
-          "n_hold": 0,
-          "automatic_decision_coverage": 1.0,
-          "hold_rate": 0.0,
-          "escape_rate": 0.0,
-          "selective_risk": 0.16666666666666666,
-          "n_escape": 0,
-          "n_auto_errors": 2
-        }
-      },
-      {
-        "seed": 6234,
-        "experiment": "securecoating_gate",
-        "split_source": "protocol_fixture",
-        "comparable_to_paper": false,
-        "n_train": 12,
-        "n_val": 4,
-        "n_test": 12,
-        "academic": {
-          "auroc": 1.0,
-          "aupr": 1.0,
-          "f1_max": 1.0,
-          "fpr95": 0.0
-        },
-        "operating_threshold": 4.692883672053509,
-        "latency_ms_split": 470.7139999954961,
-        "scorer_provenance": {
-          "algorithm_family": "memory-bank nearest-neighbor",
-          "coreset_method": "density_fps",
-          "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
-          "feature_backbone": "numpy_patch_descriptor",
-          "late_fusion": "max of modality-normalized image scores",
-          "memories": {
-            "vis": {
-              "n_memory": 294,
-              "n_train_patches": 1176,
-              "reference_score": 0.0007720404537394643,
-              "method": "density_fps"
-            },
-            "xray_l": {
-              "n_memory": 147,
-              "n_train_patches": 588,
-              "reference_score": 0.0013591406168416142,
-              "method": "density_fps"
-            }
-          }
-        },
-        "industrial": {
-          "n": 12,
-          "n_pass": 6,
-          "n_reject": 6,
-          "n_hold": 0,
-          "automatic_decision_coverage": 1.0,
-          "hold_rate": 0.0,
-          "escape_rate": 0.0,
-          "selective_risk": 0.0,
-          "n_escape": 0,
-          "n_auto_errors": 0
-        }
-      },
-      {
         "seed": 6789,
         "experiment": "securecoating_gate",
         "split_source": "protocol_fixture",
@@ -1637,40 +1684,41 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 2.6377191553983654,
-        "latency_ms_split": 468.5388000216335,
+        "operating_threshold": 2.2342923027626127,
+        "latency_ms_split": 1669.0018000081182,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013145420234650373,
+              "reference_score": 0.0013591406168416142,
               "method": "density_fps"
             }
           }
         },
         "industrial": {
           "n": 12,
-          "n_pass": 1,
-          "n_reject": 11,
-          "n_hold": 0,
-          "automatic_decision_coverage": 1.0,
-          "hold_rate": 0.0,
+          "n_pass": 2,
+          "n_reject": 8,
+          "n_hold": 2,
+          "automatic_decision_coverage": 0.8333333333333334,
+          "hold_rate": 0.16666666666666666,
           "escape_rate": 0.0,
-          "selective_risk": 0.4166666666666667,
+          "selective_risk": 0.2,
           "n_escape": 0,
-          "n_auto_errors": 5
+          "n_auto_errors": 2
         }
       },
       {
@@ -1687,25 +1735,26 @@
           "f1_max": 1.0,
           "fpr95": 0.0
         },
-        "operating_threshold": 3.2368011938788794,
-        "latency_ms_split": 479.1024999576621,
+        "operating_threshold": 1.9320169190794216,
+        "latency_ms_split": 1684.2644999851473,
         "scorer_provenance": {
           "algorithm_family": "memory-bank nearest-neighbor",
           "coreset_method": "density_fps",
           "coreset_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
           "feature_backbone": "numpy_patch_descriptor",
+          "feature_dim": 20,
           "late_fusion": "max of modality-normalized image scores",
           "memories": {
             "vis": {
-              "n_memory": 294,
+              "n_memory": 256,
               "n_train_patches": 1176,
-              "reference_score": 0.0007312872039619833,
+              "reference_score": 0.001291870721615851,
               "method": "density_fps"
             },
             "xray_l": {
-              "n_memory": 147,
+              "n_memory": 256,
               "n_train_patches": 588,
-              "reference_score": 0.0013810679083690047,
+              "reference_score": 0.0013372133253142238,
               "method": "density_fps"
             }
           }
@@ -1725,31 +1774,33 @@
       }
     ]
   },
-  "latency_ms_total": 14272.223900014069,
+  "latency_ms_total": 49574.479799950495,
   "hashes": {
-    "commit": "12e1ed55728f09f8e4d485c76e4d5a6230af0f7b",
+    "commit": "d9823dd59ea091e25bcaa9efa1ab2f3fd786f3bb",
     "source_provenance": {
-      "commit": "12e1ed55728f09f8e4d485c76e4d5a6230af0f7b",
+      "commit": "d9823dd59ea091e25bcaa9efa1ab2f3fd786f3bb",
       "working_tree_dirty": true,
-      "source_diff_sha256": "1cc052f39d7e949e13e7556b99843e9a069d06a54bf40b74854eef813566ceae"
+      "source_diff_sha256": "690624b7d96fccc388008df964749faa85ef2144b9d56141f5376729011e24d9"
     },
     "adapter_implementation": {
-      "configs/libad.yaml": "e0e8987fc82cd8e17c36fa3ce9588294cc563adb3022bd4c97d6f98c4e272edd",
-      "src/libad/features.py": "0d8b17ce30b3c8d896cd54d2fa19b7417276d894dc00ee05c12d7a13ec32d5ef",
-      "src/libad/memory.py": "63b6f4579d23083a645403f967ded64313877b706eabad1bd7fbe06f65c5d36a",
-      "src/libad/scorer.py": "53700ffc422576194beef392933d9237ee66d3d2cc1cdcb81df30dece55714f9",
+      "configs/libad.yaml": "f55bea58664641efcc0c1e1a1fab38f256256193dfaab40c4a5bddea5b59e31c",
+      "src/libad/features.py": "dc8ca97f139959dbf64743a96981c4b7f54697249e798de582e7cd0c46598e13",
+      "src/libad/memory.py": "eb43cffe4aa4d7712fa936eb23b3ec4ef6e9cc69aaae89a2865cad87ce927cb1",
+      "src/libad/scorer.py": "546c8cd417242490991d2f33092d97cbe73583cb170fc17b757220337477c374",
       "src/libad/evidence_gate.py": "804dbbda16d311189a898d0a60ea198d1628450413b07ca91abad89ca8408fe6",
-      "src/libad/dataset.py": "1fbcf598e237c934e2ccba9261560f26c279590bf462a2ebd1ab581b12fb3b7f"
+      "src/libad/dataset.py": "4400ad39f75fa738e8397c189acc348c5e03dfb9824d216dc758a00745b677f9",
+      "src/libad/official_code.py": "4b4709f3822705067e6455883aca76fc301e00617f289def5b36515034ab6fb8"
     },
     "official_dataset_tree_sha256": null,
     "official_splits_tree_sha256": null,
+    "official_code_commit": "8f98f2ebde63cd45660e58d6413f5ccd638966f4",
     "protocol_fixture_definition": {
-      "src/libad/dataset.py": "1fbcf598e237c934e2ccba9261560f26c279590bf462a2ebd1ab581b12fb3b7f",
-      "configs/libad.yaml": "e0e8987fc82cd8e17c36fa3ce9588294cc563adb3022bd4c97d6f98c4e272edd"
+      "src/libad/dataset.py": "4400ad39f75fa738e8397c189acc348c5e03dfb9824d216dc758a00745b677f9",
+      "configs/libad.yaml": "f55bea58664641efcc0c1e1a1fab38f256256193dfaab40c4a5bddea5b59e31c"
     }
   },
   "predictions": "480 rows written to predictions file",
   "feature_backbone": "numpy_patch_descriptor",
-  "feature_backbone_note": "Default adapter uses a local numpy patch descriptor so tests and demos run without DINOv3. Official paper numbers require the authors' DINOv3 + DA-Core implementation and the 4.84 GB dataset.",
+  "feature_backbone_note": "Local 20-D numpy patch descriptor (intensity stats + gradient magnitude/orientation histograms). Official paper numbers require the authors' DINOv3 + DA-Core implementation and the 4.84 GB dataset.",
   "predictions_path": "reports/libad/libad_predictions.json"
 }
