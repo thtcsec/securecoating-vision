@@ -177,8 +177,8 @@ class TestRepositoryEvidenceArtifacts(unittest.TestCase):
             (ROOT / "README.md").read_text(encoding="utf-8"),
             (ROOT / "docs/presentation_pitch.md").read_text(encoding="utf-8"),
             _docx_text(docx_path),
-            _pptx_text(ROOT / "SecureCoating-Vision_Final_Defense_6min.pptx"),
         ]
+        pptx = _pptx_text(ROOT / "SecureCoating-Vision_Final_Defense_6min.pptx")
         for source in sources:
             self.assertIn(identity["brand"], source)
             self.assertIn(identity["registered_title"], source)
@@ -192,6 +192,18 @@ class TestRepositoryEvidenceArtifacts(unittest.TestCase):
                 re.search(r"(?<!\d)85 passing tests", source),
                 "stale 85-test claim",
             )
+        # Title slide keeps brand + registered title only; duplicate tagline line is omitted.
+        self.assertIn(identity["brand"], pptx)
+        self.assertIn(identity["registered_title"], pptx)
+        self.assertNotIn(identity["tagline"], pptx)
+        self.assertIsNone(
+            re.search(r"(?<!\d)82 passing tests", pptx),
+            "stale 82-test claim",
+        )
+        self.assertIsNone(
+            re.search(r"(?<!\d)85 passing tests", pptx),
+            "stale 85-test claim",
+        )
         docx = _docx_text(docx_path)
         self.assertNotIn("YOLOv8-seg", docx)
         self.assertIn("YOLO26n", docx)
