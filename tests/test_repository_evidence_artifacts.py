@@ -675,7 +675,16 @@ class TestRepositoryEvidenceArtifacts(unittest.TestCase):
         self.assertNotIn("Commercial model", slides)
         self.assertIn("per-line deployment", slides)
         self.assertIn("Core engineer", slides)
-        self.assertIn("inspection-to-quality-decision", slides)
+        self.assertIn("public test split", slides)
+        self.assertNotIn("held-out images", slides)
+        self.assertIn("Near-threshold disagreement", slides)
+        self.assertIn("measured inference timing", slides)
+        self.assertNotIn("throughput evidence", slides)
+        self.assertIn("CURRENT LIMITS", slides)
+        self.assertNotIn("Property prediction is the next validation stage", slides)
+        self.assertIn("Software verification:", slides)
+        self.assertIn("validates software contracts, not factory performance", slides)
+        self.assertIn("innovation, industrialization, and final-defense guidance", slides)
         self.assertNotIn(
             "Official 4.84 GB dataset and 10 splits are not in this runtime",
             slides,

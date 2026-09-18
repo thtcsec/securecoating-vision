@@ -24,6 +24,7 @@ RGB_GIF = ROOT / "reports/defense_gifs/rgb_hold_replay.gif"
 LIBAD_GIF = ROOT / "reports/defense_gifs/libad_gate.gif"
 HELD_OUT_SURFACE = ROOT / "reports/defense_gifs/coating_surface_heldout.png"
 RGB_METRICS = ROOT / "reports/coatingvision_real_test_metrics.json"
+TEST_MANIFEST = ROOT / "reports/test_manifest.json"
 IDENTITY = ROOT / "configs" / "project_identity.yaml"
 
 BG = RGBColor(0xFF, 0xFF, 0xFF)
@@ -79,6 +80,20 @@ def _load_rgb_metrics() -> dict:
         "weights_prefix": weights[:8],
         "dataset_prefix": dataset[:8],
     }
+
+
+def _load_software_verification() -> dict:
+    import json
+
+    payload = json.loads(TEST_MANIFEST.read_text(encoding="utf-8"))
+    collected = int(payload.get("collected") or 0)
+    passed = int(payload.get("passed") or 0)
+    failed = int(payload.get("failed") or 0)
+    if collected <= 0 or passed != collected or failed != 0:
+        raise ValueError(
+            "reports/test_manifest.json must show a clean all-pass software snapshot"
+        )
+    return {"collected": collected, "passed": passed}
 
 
 def _picture_size_px(path: Path) -> tuple[int, int]:
@@ -200,9 +215,9 @@ def kicker(slide, code, timing):
 def build() -> Path:
     identity = _load_identity()
     title = identity["title"]
-    tagline = identity["tagline"]
     brand = identity["brand"]
     rgb = _load_rgb_metrics()
+    sw = _load_software_verification()
     prs = Presentation()
     prs.slide_width = SLIDE_W
     prs.slide_height = SLIDE_H
@@ -233,11 +248,9 @@ def build() -> Path:
     add_textbox(s, Inches(0.45), Inches(1.55), Inches(12.4), Inches(1.35), [
         {"text": title, "size": 17, "color": INK, "bold": True, "space_after": 0}
     ])
-    add_textbox(s, Inches(0.45), Inches(3.05), Inches(12.4), Inches(0.4), [
-        {"text": tagline, "size": 18, "color": ACCENT, "bold": True}
-    ])
-    _rule(s, Inches(0.45), Inches(3.55), Inches(12.4))
-    add_textbox(s, Inches(0.45), Inches(3.85), Inches(12.4), Inches(1.15), [
+    # Keep brand + full competition title only; drop the near-duplicate tagline line.
+    _rule(s, Inches(0.45), Inches(3.05), Inches(12.4))
+    add_textbox(s, Inches(0.45), Inches(3.35), Inches(12.4), Inches(1.45), [
         {
             "text": "Team 71 · Track 4 — AI + Materials Testing & Characterization",
             "size": 18,
@@ -264,10 +277,16 @@ def build() -> Path:
         },
         {
             "text": (
-                "Advisor: Prof. Kris Singh · Visiting Professor, Tsinghua University "
-                "· Founder & CEO, SRII"
+                "Advisor: Prof. Kris Singh — innovation, industrialization, and final-defense guidance"
             ),
             "size": 13,
+            "color": MUTED,
+            "bold": False,
+            "space_after": 2,
+        },
+        {
+            "text": "Visiting Professor, Tsinghua University · Founder & CEO, SRII",
+            "size": 11,
             "color": MUTED,
             "bold": False,
         },
@@ -306,14 +325,14 @@ def build() -> Path:
     _box(s, Inches(0.45), Inches(4.3), Inches(7.4), Inches(2.4), accent=True)
     add_textbox(s, Inches(0.65), Inches(4.45), Inches(7.0), Inches(2.1), [
         {"text": "MEASURED ON REAL OPTICAL DATA", "size": 12, "color": RED, "bold": True},
-        {"text": f"{rgb['n_test']} held-out images · mAP50 {rgb['map50_short']}", "size": 18, "color": INK, "bold": True, "space_after": 8},
-        {"text": f"Public CoatingVision image-disjoint test split, seed {rgb['seed']}; not factory roll-disjoint.", "size": 14, "color": MUTED},
+        {"text": f"{rgb['n_test']}-image public test split · mAP50 {rgb['map50_short']}", "size": 18, "color": INK, "bold": True, "space_after": 8},
+        {"text": f"CoatingVision image-disjoint split, seed {rgb['seed']}. Not factory roll-disjoint.", "size": 14, "color": MUTED},
     ])
     if HELD_OUT_SURFACE.is_file():
         _box(s, Inches(8.15), Inches(0.55), Inches(4.7), Inches(6.2))
         s.shapes.add_picture(str(HELD_OUT_SURFACE), Inches(8.3), Inches(0.95), width=Inches(4.4))
         add_textbox(s, Inches(8.3), Inches(5.85), Inches(4.4), Inches(0.7), [
-            {"text": "Real coating surface (held-out CoatingVision sample). RGB-only. Not a multimodal plant capture.", "size": 12, "color": MUTED}
+            {"text": "Real coating surface from the CoatingVision public test split. RGB-only. Not a multimodal plant capture.", "size": 12, "color": MUTED}
         ])
     footer(s, 2)
 
@@ -346,9 +365,9 @@ def build() -> Path:
         {"text": "Model output cannot self-release the line.", "size": 28, "color": INK, "bold": True}
     ])
     for i, (name, color, body) in enumerate((
-        ("PASS", GREEN, "OPTIMAL inference, trained model, verified calibration, healthy traceability, PLC ACK."),
-        ("REJECT", RED, "Evidence supports a defect and the communication contract completes."),
-        ("HOLD", HOLD, "Disagreement, stale/missing sensor, timeout, unverified calibration, DB fault, or unconfirmed PLC."),
+        ("PASS", GREEN, "Normal evidence, ready model, verified calibration, valid identity and traceability, and matching PLC ACK."),
+        ("REJECT", RED, "Sufficient defect evidence with valid readiness, traceability, and control confirmation."),
+        ("HOLD", HOLD, "Near-threshold disagreement, insufficient or stale evidence, timeout, unverified calibration, traceability failure, or unconfirmed PLC."),
     )):
         left = Inches(0.45 + i * 4.2)
         _box(s, left, Inches(1.4), Inches(4.0), Inches(2.4), accent=True)
@@ -373,7 +392,7 @@ def build() -> Path:
         {"text": "Readiness is visible before any line decision.", "size": 26, "color": INK, "bold": True}
     ])
     for i, (title, body) in enumerate((
-        ("OPERATE", "Line disposition, model hashes, throughput evidence, PLC state, and inspection artifacts — one timestamped API snapshot."),
+        ("OPERATE", "Line disposition, model hashes, measured inference timing, PLC state, and inspection artifacts in one timestamped API snapshot."),
         ("DIAGNOSE", "Simulation, mock PLC, or unverified calibration makes the authoritative disposition HOLD_REQUIRED."),
         ("TRACEABILITY", "Roll ledger, certificate HMAC, control-audit log. Missing data renders as NO DATA, not 0%."),
     )):
@@ -390,9 +409,8 @@ def build() -> Path:
         {"text": "DEPLOYMENT ROADMAP", "size": 12, "color": ACCENT, "bold": True},
         {"text": "Shadow inspection → PLC/HIL → controlled decision assistance → per-line deployment", "size": 14, "color": INK, "bold": True, "space_after": 10},
         {"text": "Integration & maintenance strategy: per-line integration + calibration, model monitoring, and traceability support.", "size": 13, "color": MUTED, "space_after": 14},
-        {"text": "NOT IN PRODUCTION", "size": 12, "color": RED, "bold": True},
-        {"text": "Recipe / inject / 7-stage sim / LIBAD 90s demo / send offset — sandbox only.", "size": 13, "color": INK, "space_after": 8},
-        {"text": "Control = confirm-audit only.", "size": 14, "color": ACCENT, "bold": True},
+        {"text": "CURRENT LIMITS", "size": 12, "color": RED, "bold": True},
+        {"text": "Thermal and profilometry remain simulated adapters. PLC behavior has only been verified in software. Production security hardening and physical HIL validation remain pending.", "size": 13, "color": INK},
     ])
     footer(s, 5)
 
@@ -468,8 +486,17 @@ def build() -> Path:
         {"text": (
             f"{rgb['n_test']} test images  ·  seed {rgb['seed']}  ·  "
             f"weights {rgb['weights_prefix']}…  ·  dataset {rgb['dataset_prefix']}…"
-        ), "size": 17, "color": INK, "bold": True, "space_after": 8},
-        {"text": "Public real optical image-disjoint split. Not roll-disjoint; not factory qualification. Timing excludes camera exposure, transport, and PLC ACK.", "size": 14, "color": MUTED},
+        ), "size": 17, "color": INK, "bold": True, "space_after": 6},
+        {"text": "Public real optical image-disjoint split. Not roll-disjoint; not factory qualification. Timing excludes camera exposure, transport, and PLC ACK.", "size": 13, "color": MUTED, "space_after": 6},
+        {
+            "text": (
+                f"Software verification: {sw['passed']}/{sw['collected']} repository tests passed. "
+                "This validates software contracts, not factory performance."
+            ),
+            "size": 13,
+            "color": ACCENT,
+            "bold": True,
+        },
     ])
     footer(s, 7)
 
@@ -496,9 +523,8 @@ def build() -> Path:
         _add_picture_contain(s, LIBAD_GIF, Inches(6.9), media_top, Inches(5.85), media_h)
     add_textbox(s, Inches(0.45), Inches(5.25), Inches(12.4), Inches(1.65), [
         {"text": "CLOSE", "size": 12, "color": ACCENT, "bold": True},
-        {"text": "The model finds defects. The evidence gate controls when software may authorize a disposition.", "size": 17, "color": INK, "bold": True, "space_after": 6},
-        {"text": "SecureCoating covers the inspection-to-quality-decision segment of an autonomous materials characterization pipeline. Property prediction is the next validation stage once plant-linked labels exist.", "size": 13, "color": MUTED, "space_after": 4},
-        {"text": "Deployment roadmap: shadow inspection → PLC/HIL → controlled decision assistance → per-line deployment. Production mTLS/RBAC/OT hardening remains on the industrialization roadmap.", "size": 13, "color": MUTED},
+        {"text": "The model finds defects. The evidence gate controls when software may authorize a disposition.", "size": 17, "color": INK, "bold": True, "space_after": 8},
+        {"text": "Current evidence includes real optical evaluation and validation on official multimodal benchmark inputs. The next gates are independent roll-disjoint factory validation, threshold calibration, and physical PLC/HIL testing.", "size": 13, "color": MUTED},
     ])
     footer(s, 8)
 

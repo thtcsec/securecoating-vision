@@ -8,7 +8,7 @@
 
 Do not introduce a fourth title. Present `SecureCoating-Vision_Final_Defense_6min.pptx` (git): clean typography title slide for Team 71 / HUFLIT — no organizer lab logo as product branding. Do not present leftover `*_Fixed.pptx` or `*_Evidence_Aware.pptx` decks.
 
-**Slide 1 identity (small, contestant first):** Team 71 · Track 4; Trinh Hoang Tu · HUFLIT; **Core engineer:** system architecture, evidence-gate / PLC contracts, embedded integration & cybersecurity; Advisor line smaller — Prof. Kris Singh · Visiting Professor, Tsinghua University · Founder & CEO, SRII.
+**Slide 1 identity (small, contestant first):** Team 71 · Track 4; Trinh Hoang Tu · HUFLIT; **Core engineer:** system architecture, evidence-gate / PLC contracts, embedded integration & cybersecurity; Advisor — Prof. Kris Singh (innovation, industrialization, and final-defense guidance; Visiting Professor, Tsinghua University · Founder & CEO, SRII). Title slide keeps brand + registered title only (no duplicate tagline line).
 
 Organizer update: final materials deadline is **10 September 2026**. Play the two looping GIFs in minute 6 (Slideshow mode so GIF animates).
 
@@ -78,7 +78,7 @@ Target spoken length: **≈5:45** (leave ~15 s buffer). Do not frame this as a b
 *   **Our RGB lane (research, not factory qualification):** CoatingVision fixed 88-image **image-disjoint** test split, seed 71, DOI 10.6084/m9.figshare.29260121.v1 — mAP50 0.634, precision 0.645, recall 0.642, mAP50-95 0.354; **not** factory roll-disjoint.
 *   Show the checkpoint SHA-256 prefix and dataset-tree SHA-256 prefix from `reports/coatingvision_real_test_metrics.json` (currently weights `f72a8f2b…`, dataset-tree `d1db7823…`).
 *   **Official LIBAD local adapter (motivation, not trophy):** mean multimodal AUROC / FPR95 over 10 official splits live in `reports/libad/official_local_adapter.json` — use them to show that anomaly scores alone are not safe line authority (`comparable_to_paper: false`; non-paper-comparable). Paper DA-Core still reports FPR95 54.3% at AUROC 86.7% — same lesson. Authors' DINOv2 interim one-seed smoke is Q&A backup only. The prediction artifact's 19,680 rows are evaluation rows across lanes, **not** 19,680 independent multimodal samples.
-*   Local throughput evidence is presented only as measured inference timing. Camera exposure, transport, PLC ACK, and target-hardware HIL remain outside that number.
+*   Local timing evidence is presented only as measured model inference timing (not factory-line throughput). Camera exposure, transport, PLC ACK, and target-hardware HIL remain outside that number.
 
 ### Minute 6: Real Detection, Safe Demo Disposition
 Let the two GIFs loop in Slideshow. Do not narrate every frame.
