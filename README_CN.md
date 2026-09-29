@@ -1,6 +1,6 @@
 # SecureCoating Vision（安全涂层视觉）
 
-[![Track 4 Finalist 2026](https://img.shields.io/badge/赛道四全国总决赛入围-2026-C8102E.svg)](README_CN.md)
+[![Track 4 Excellence Award 2026](https://img.shields.io/badge/赛道四优秀奖-2026-C8102E.svg)](README_CN.md)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 
 [English README](README.md)
@@ -15,6 +15,10 @@
 
 注册英文名称、版本和口号以 [README.md](README.md) 与
 [`configs/project_identity.yaml`](configs/project_identity.yaml) 为唯一来源。
+
+**优秀奖，第 02 组** — 赛道四，AI + 材料检测与表征。
+
+![优秀奖现场屏，第 02 组](excellence-award.jpg)
 
 SecureCoating-Vision 是 **Team 71 / HUFLIT** 的证据感知、失效闭锁工业视觉原型。
 生产级安全加固（如 mTLS / RBAC / 密钥轮换 / OT 分区）属于产业化路线图，当前仓库**不宣称**已完成。
@@ -39,7 +43,7 @@ SecureCoating-Vision 是 **Team 71 / HUFLIT** 的证据感知、失效闭锁工�
 产业化路径见 [docs/industrialization_path.md](docs/industrialization_path.md)。检测系统方案见 [docs/Inspection_System_Proposal.md](docs/Inspection_System_Proposal.md)。
 
 <!-- TEST_MANIFEST:START -->
-当前软件验证快照为 286 项测试通过、0 项跳过、0 项失败（提交 `293ce7be0d96`，工作树干净，源码差异 `none`，Python 3.11.9，耗时 105.42 秒）。权威记录为 [reports/test_manifest.json](reports/test_manifest.json)。该记录仅证明当前软件测试结果，不代表工厂性能、真实 PLC 行为、安全等级急停认证或生产资质。
+当前软件验证快照为 286 项测试通过、0 项跳过、0 项失败（提交 `a32efd48dc83`，工作树干净，源码差异 `none`，Python 3.11.9，耗时 85.34 秒）。权威记录为 [reports/test_manifest.json](reports/test_manifest.json)。该记录仅证明当前软件测试结果，不代表工厂性能、真实 PLC 行为、安全等级急停认证或生产资质。
 <!-- TEST_MANIFEST:END -->
 
 ## 评委可复现的本地演示
