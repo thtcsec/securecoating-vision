@@ -180,7 +180,7 @@ WHITELIST = [
     "scripts/generate_defense_slides.py",
     "scripts/generate_defense_gifs.py",
     "SecureCoating-Vision_Final_Defense_6min.pptx",
-    "Al + Materials Competition Application Form.docx",
+    "Al + Materials Competition Application Form.docx" if os.path.exists("Al + Materials Competition Application Form.docx") else None,
     # Deployment
     "Dockerfile",
     "Dockerfile.gpu",
@@ -418,7 +418,7 @@ CLAIM_HASH_EXACT = {
     "requirements-gpu.txt",
     ".env.example",
     "SecureCoating-Vision_Final_Defense_6min.pptx",
-    "Al + Materials Competition Application Form.docx",
+    "Al + Materials Competition Application Form.docx" if os.path.exists("Al + Materials Competition Application Form.docx") else None,
     "AI+Materials_Competition_Application_Form.docx",
     "data/demo_real/manifest.json",
 }
@@ -515,7 +515,10 @@ def verify_packed_artifact(zip_path: str) -> None:
             for path in missing_gifs:
                 print(f"    - {path}")
             sys.exit(1)
-        if "AI+Materials_Competition_Application_Form.docx" not in names:
+        if (
+            os.path.exists("Al + Materials Competition Application Form.docx")
+            and "AI+Materials_Competition_Application_Form.docx" not in names
+        ):
             print("  [ERROR] ZIP missing AI+Materials_Competition_Application_Form.docx")
             sys.exit(1)
         if any(n.startswith("reports/libad/official_dinov3_") for n in names):

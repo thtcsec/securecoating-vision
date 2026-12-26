@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import yaml
@@ -79,8 +80,8 @@ CONTESTANT_LEADER = {
     "role": "Team Leader",
     "full_name": "Trịnh Hoàng Tú",
     "affiliation": "HUFLIT",
-    "phone": "[REDACTED_PHONE]",
-    "email": "[REDACTED_EMAIL]",
+    "phone": os.environ.get("SECURECOATING_FORM_PHONE", ""),
+    "email": os.environ.get("SECURECOATING_FORM_EMAIL", ""),
 }
 
 # Nested roster must fit the usable page content width (~14.7 cm). Auto-layout was
@@ -90,7 +91,7 @@ SECTION7_COLUMN_WIDTHS = (
     Cm(2.9),  # Full Name
     Cm(2.3),  # Affiliation
     Cm(2.5),  # Phone
-    Cm(4.2),  # Email — keeps [REDACTED_EMAIL] on one line at 8 pt
+    Cm(4.2),  # Email column width for an 8 pt address
 )
 EMAIL_CELL_FONT_PT = 8.0
 
@@ -255,12 +256,14 @@ def _fix_section7_contestant_roster(cell) -> dict:
     _set_nested_cell(leader.cells[0], CONTESTANT_LEADER["role"])
     _set_nested_cell(leader.cells[1], CONTESTANT_LEADER["full_name"])
     _set_nested_cell(leader.cells[2], CONTESTANT_LEADER["affiliation"])
-    _set_nested_cell(leader.cells[3], CONTESTANT_LEADER["phone"])
-    _set_nested_cell(
-        leader.cells[4],
-        CONTESTANT_LEADER["email"],
-        font_pt=EMAIL_CELL_FONT_PT,
-    )
+    if CONTESTANT_LEADER["phone"]:
+        _set_nested_cell(leader.cells[3], CONTESTANT_LEADER["phone"])
+    if CONTESTANT_LEADER["email"]:
+        _set_nested_cell(
+            leader.cells[4],
+            CONTESTANT_LEADER["email"],
+            font_pt=EMAIL_CELL_FONT_PT,
+        )
     stats["leader_set"] = True
 
     for row in list(roster.rows)[2:]:
@@ -380,7 +383,7 @@ def fix(path: Path = DOCX) -> dict:
     email = ""
     if section7.tables:
         email = section7.tables[0].rows[1].cells[4].text.strip()
-    if email != CONTESTANT_LEADER["email"]:
+    if CONTESTANT_LEADER["email"] and email != CONTESTANT_LEADER["email"]:
         raise SystemExit(f"refusing to save: Section 7 email mismatch: {email!r}")
 
     # Scrub machine/vendor core properties for provenance-facing submission packs.

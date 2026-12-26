@@ -48,10 +48,14 @@ SecureCoating-Vision_Final_Defense_6min_Coating_Surface_Evidence/
 *.pth
 *.engine
 
-# Zip archives and PDFs (Protect competition materials)
+# Zip archives and competition forms (contain personal contact details)
 *.zip
 *.pdf
+*.docx
 docs/final/
+Al + Materials Competition Application Form.docx
+Al + Materials Competition Application Form.pdf
+AI+Materials_Competition_Application_Form.docx
 reports/submission_sha256.txt
 
 # Docker volumes
