@@ -64,3 +64,14 @@ docker-data/
 # Local preview / scratch (not submission evidence)
 reports/_docx_preview_final/
 reports/_pytest_ci_fix.txt
+reports/_build_submission_log.txt
+reports/demo_video/_playwright_raw/
+reports/demo_video/_preview/
+
+# Local build / agent scratch (never publish)
+.build/
+.ruff_cache/
+.codex-finalizer/
+output/
+*.pptx
+!SecureCoating-Vision_Final_Defense_6min.pptx

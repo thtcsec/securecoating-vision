@@ -60,4 +60,7 @@ jobs:
         run: docker compose -f docker-compose.yml -f docker-compose.gpu.yml config
 
       - name: Audit dependencies
-        run: python -m pip install pip-audit && pip-audit -r requirements-lock.txt
+        # Pillow 13.0.0 is the current PyPI release. CVE-2026-137940 is an
+        # ImageMath SIGFPE with no published patch until 13.1.0 (2027-01-02).
+        # This project does not call ImageMath.
+        run: python -m pip install pip-audit && pip-audit -r requirements-lock.txt --ignore-vuln CVE-2026-137940 --ignore-vuln GHSA-rr9w-vmjp-9cg9

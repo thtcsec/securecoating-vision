@@ -22,5 +22,8 @@ outputs/**
 logs/**
 runs/**
 .codex-*/**
+.build/
+.ruff_cache/
+output/
 SecureCoating-Vision_Final_Defense_*/**
 /*.pt

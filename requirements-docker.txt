@@ -6,7 +6,7 @@ fastapi>=0.104.0
 uvicorn>=0.24.0
 pydantic>=2.5.0
 python-multipart>=0.0.6
-Pillow>=12.3.0,<13.0.0
+Pillow>=13.0.0,<14.0.0
 
 # Configuration
 PyYAML>=6.0.1
@@ -27,8 +27,8 @@ torchvision>=0.28.0,<0.29.0
 onnxruntime>=1.16.0
 
 # Dashboard & 3D Visualization
-streamlit>=1.59.0,<2.0.0
-GitPython>=3.1.59,<4.0.0
+streamlit>=1.66.1,<2.0.0
+GitPython>=3.2.1,<4.0.0
 plotly>=6.0.0
 
 # Optional utilities (CPU docker does not need ultralytics for inference-only)
