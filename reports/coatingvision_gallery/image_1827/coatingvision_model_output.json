@@ -10,7 +10,7 @@
   "engine": "YOLO (CUDA:0 (NVIDIA GeForce RTX 4050 Laptop GPU))",
   "model_artifact": "outputs/best.pt",
   "model_sha256": "9945ada0bb8319bb00aa76554f053d82861e828e4ba631ade8814ce0d0c948e6",
-  "commit_sha": "12e1ed55728f09f8e4d485c76e4d5a6230af0f7b",
+  "commit_sha": "9aba668463623a00c052b6df78f16edd260047f1",
   "source_tree_dirty": true,
   "source_diff_sha256": "1cc052f39d7e949e13e7556b99843e9a069d06a54bf40b74854eef813566ceae",
   "latency_ms": 113.79,

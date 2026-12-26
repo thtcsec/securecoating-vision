@@ -27,7 +27,7 @@
     "image_count": 90,
     "label_object_count": 104
   },
-  "source_commit": "abcff20bb07543e699b0ab882d0558cb2b33aef3",
+  "source_commit": "d69418036ded572246ad4440a8269034a4c998c4",
   "final_artifact_provenance": "reports/submission_manifest.json",
   "zip_safe_dataset": "data/coatingvision_real_test",
   "zip_safe_dataset_used": true,

@@ -7,7 +7,7 @@
   "comparable_to_paper": false,
   "fixture_generation_provenance": {
     "scope": "protocol_fixture_generation_only",
-    "commit": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+    "commit": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
     "working_tree_dirty_at_generation": true,
     "source_diff_sha256": "02aca4c7d9c00afffed3973b9b86e2428b9c49b6ca193b4552d56e97e19efbd7",
     "note": "Records the repository state when this protocol fixture was generated. It is not final competition release provenance and must not be read as the packed ZIP HEAD. Final release provenance is reports/submission_manifest.json."
@@ -56,7 +56,7 @@
     "calibration_state": "VERIFIED",
     "model_hash": null,
     "dataset_manifest_hash": null,
-    "commit_hash": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+    "commit_hash": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
     "plc_state": "SIMULATED_PASS",
     "detector_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
     "source_tree_dirty": true,
@@ -95,7 +95,7 @@
     }
   },
   "source_provenance": {
-    "commit": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+    "commit": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
     "working_tree_dirty": true,
     "source_diff_sha256": "02aca4c7d9c00afffed3973b9b86e2428b9c49b6ca193b4552d56e97e19efbd7",
     "scope": "protocol_fixture_generation_only",

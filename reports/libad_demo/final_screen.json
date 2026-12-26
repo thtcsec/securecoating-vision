@@ -23,11 +23,11 @@
       "calibration_state": "VERIFIED",
       "plc_state": "SIMULATED_PASS",
       "certificate_signature": "8545a74513d29658c4a295f74c5701cc04dfb120f713c64a5c51ebf65c4951fc",
-      "commit_hash": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+      "commit_hash": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
       "provenance_scope": "protocol_fixture_generation",
       "fixture_generation_provenance": {
         "scope": "protocol_fixture_generation_only",
-        "commit": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+        "commit": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
         "working_tree_dirty_at_generation": true,
         "source_diff_sha256": "02aca4c7d9c00afffed3973b9b86e2428b9c49b6ca193b4552d56e97e19efbd7",
         "note": "Records the repository state when this protocol fixture was generated. It is not final competition release provenance and must not be read as the packed ZIP HEAD. Final release provenance is reports/submission_manifest.json."
@@ -51,11 +51,11 @@
       "calibration_state": "VERIFIED",
       "plc_state": "SIMULATED_REJECT",
       "certificate_signature": "6e7183ff162df6a7ed559205cbb83ae2c42fd745a8f115322d526cb365a28f65",
-      "commit_hash": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+      "commit_hash": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
       "provenance_scope": "protocol_fixture_generation",
       "fixture_generation_provenance": {
         "scope": "protocol_fixture_generation_only",
-        "commit": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+        "commit": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
         "working_tree_dirty_at_generation": true,
         "source_diff_sha256": "02aca4c7d9c00afffed3973b9b86e2428b9c49b6ca193b4552d56e97e19efbd7",
         "note": "Records the repository state when this protocol fixture was generated. It is not final competition release provenance and must not be read as the packed ZIP HEAD. Final release provenance is reports/submission_manifest.json."
@@ -79,11 +79,11 @@
       "calibration_state": "VERIFIED",
       "plc_state": "SIMULATED_REJECT",
       "certificate_signature": "03e4728f374e9972a39eead765a25ce2d2f7aa9222c3dd0f75cdbfa4316a77c6",
-      "commit_hash": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+      "commit_hash": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
       "provenance_scope": "protocol_fixture_generation",
       "fixture_generation_provenance": {
         "scope": "protocol_fixture_generation_only",
-        "commit": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+        "commit": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
         "working_tree_dirty_at_generation": true,
         "source_diff_sha256": "02aca4c7d9c00afffed3973b9b86e2428b9c49b6ca193b4552d56e97e19efbd7",
         "note": "Records the repository state when this protocol fixture was generated. It is not final competition release provenance and must not be read as the packed ZIP HEAD. Final release provenance is reports/submission_manifest.json."
@@ -107,11 +107,11 @@
       "calibration_state": "VERIFIED",
       "plc_state": "SIMULATED_HOLD",
       "certificate_signature": "2fb7a46fff333ae7f81422e5dc468b525a85dd81bca3b24a9a251eb8ef072255",
-      "commit_hash": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+      "commit_hash": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
       "provenance_scope": "protocol_fixture_generation",
       "fixture_generation_provenance": {
         "scope": "protocol_fixture_generation_only",
-        "commit": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+        "commit": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
         "working_tree_dirty_at_generation": true,
         "source_diff_sha256": "02aca4c7d9c00afffed3973b9b86e2428b9c49b6ca193b4552d56e97e19efbd7",
         "note": "Records the repository state when this protocol fixture was generated. It is not final competition release provenance and must not be read as the packed ZIP HEAD. Final release provenance is reports/submission_manifest.json."
@@ -133,7 +133,7 @@
     "calibration_state": "VERIFIED",
     "model_hash": null,
     "dataset_manifest_hash": null,
-    "commit_hash": "988dac2816138f52a9d5cf5ce81cfc237d2b5309",
+    "commit_hash": "3d81262a4e6cea6cd04eee3f4e997914808d212e",
     "plc_state": "SIMULATED_HOLD",
     "detector_attribution": "fps follows PatchCore (Roth et al.); density_fps follows DA-Core (Sui et al., LIBAD 2026). Neither is claimed as a SecureCoating-Vision algorithm.",
     "source_tree_dirty": true,

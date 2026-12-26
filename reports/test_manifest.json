@@ -1,7 +1,7 @@
 {
   "release_version": "2.0.0",
   "release_label": "libad-validation-extension",
-  "commit_sha": "293ce7be0d96d45a5b10a1eafc37e71928b6b818",
+  "commit_sha": "7073fa4efbd7cdce4bc1cf8d4bd5cbb432a56d70",
   "working_tree_dirty": false,
   "source_diff_sha256": null,
   "python_version": "3.11.9",

@@ -57,7 +57,7 @@ This lane does **not** claim factory roll-disjoint validation or line throughput
 
 - Artifact: `reports/libad/official_local_adapter.json`
 - Evidence generation: `CLEAN_SOURCE_OFFICIAL_INPUT_ADAPTER`
-- Evaluated source commit: `abcff20bb07543e699b0ab882d0558cb2b33aef3`
+- Evaluated source commit: `d69418036ded572246ad4440a8269034a4c998c4`
 - Final release provenance: `reports/submission_manifest.json`
 - Methodology note: local numpy descriptor on official LIBAD inputs; **not** paper-comparable DINOv3/DA-Core
 - Mean multimodal AUROC / FPR95 over 10 official splits: **0.700 / 0.839**

@@ -1902,9 +1902,9 @@
   },
   "latency_ms_total": 1010949.0036999923,
   "hashes": {
-    "commit": "abcff20bb07543e699b0ab882d0558cb2b33aef3",
+    "commit": "d69418036ded572246ad4440a8269034a4c998c4",
     "source_provenance": {
-      "commit": "abcff20bb07543e699b0ab882d0558cb2b33aef3",
+      "commit": "d69418036ded572246ad4440a8269034a4c998c4",
       "working_tree_dirty": false,
       "source_diff_sha256": null
     },
@@ -1927,5 +1927,5 @@
   "feature_backbone_note": "Local 20-D numpy patch descriptor (intensity stats + gradient magnitude/orientation histograms). Official paper numbers require the authors' DINOv3 + DA-Core implementation and the 4.84 GB dataset.",
   "predictions_path": "outputs/official_local_adapter_predictions.json",
   "final_release_provenance": "reports/submission_manifest.json",
-  "evaluated_commit": "abcff20bb07543e699b0ab882d0558cb2b33aef3"
+  "evaluated_commit": "d69418036ded572246ad4440a8269034a4c998c4"
 }
