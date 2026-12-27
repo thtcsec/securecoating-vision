@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "SecureCoating-Vision: Evidence-Gated Multimodal AI for Battery Electrode Inspection and Traceable Quality Decisions"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: "Tu"
+    given-names: "Trinh Hoang"
+    alias: "Trịnh Hoàng Tú"
+license: AGPL-3.0
+repository-code: "https://github.com/thtcsec/securecoating-vision"
+abstract: "Research prototype for evidence-gated battery-electrode coating inspection and traceable quality decisions."
+keywords:
+  - battery electrode inspection
+  - evidence gate
+  - computer vision

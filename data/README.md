@@ -1,45 +1,42 @@
-# Data Repository Guide
+# Data layout
 
-This folder contains the sample datasets, metadata files, and databases used to validate and execute the **SecureCoating-Vision** system.
+This folder holds the datasets and local runtime files used by SecureCoating-Vision.
 
-## Folder Structure
+## Tracked in git
 
-Please organize your input images and dataset as follows:
-
-```
+```text
 data/
 ├── README.md
-├── sample_metadata.csv
-├── raw/
-│   ├── optical/        # High-resolution RGB images (.jpg or .png)
-│   ├── thermal/        # Mid-infrared or LWIR thermal files (.tiff or .png)
-│   └── 3d_profile/     # 16-bit heightmaps (.png or .bin)
-└── processed/
-    ├── aligned/        # Aligned/warped 5-channel numpy arrays (.npy)
-    └── masks/          # Defect ground truth segmentation masks (.png)
+├── sample_metadata.csv          # legacy sample metadata; paths below are not the live layout
+├── coatingvision_real_test/     # 88-image image-disjoint RGB test split
+├── demo_real/                   # dashboard/API demo frames from that test split
+├── evaluation/                  # synthetic evaluator fixture
+└── test_set/                    # synthetic inference fixtures
 ```
 
-## LIBAD external validation set
+See the README in each subdirectory for evidence boundaries.
 
-The official LIBAD release is **not** stored in git (~4.84 GB, CC BY 4.0). After accepting the dataset terms, extract it to:
+## Present locally, not tracked
 
+```text
+data/
+├── coatingvision_real_detect/   # local train/val/test copy with labels
+├── coating_defects/             # local development images
+├── external/                    # downloaded public archives
+├── libad/                       # official LIBAD mount, about 4.84 GB
+├── quality_history.db           # local SQLite trace store
+└── .dataset_catalog_cache.json
 ```
+
+The official LIBAD release is not stored in git. After accepting the dataset terms, extract it to:
+
+```text
 data/libad/LIBAD/
 data/libad/splits/
 ```
 
-See `scripts/download_libad.py --probe` and [docs/libad_validation_extension.md](../docs/libad_validation_extension.md). The script will not start the 4.84 GB transfer without `--download --accept-license`. Fixture protocol tests do not require this download and must not be reported as paper-comparable LIBAD numbers.
+Use `scripts/download_libad.py --probe` and [docs/libad_validation_extension.md](../docs/libad_validation_extension.md). The script will not start the download without `--download --accept-license`.
 
+## Not used by the current detector path
 
-The primary metadata spreadsheet is `sample_metadata.csv`. It bridges multi-source files together and registers their inspection labels.
-
-| Column | Description | Example |
-| :--- | :--- | :--- |
-| `batch_id` | Unique ID of the manufacturing batch | `BATCH_2026_06A` |
-| `part_id` | Unique identifier for the individual parts | `PART_2026_06A_001` |
-| `optical_path` | Relative path to high-res optical image | `raw/optical/part_001.png` |
-| `thermal_path` | Relative path to thermal image | `raw/thermal/part_001.png` |
-| `height_path` | Relative path to 3D profile map | `raw/3d_profile/part_001.png` |
-| `has_defect` | Boolean flag (0 = Pass, 1 = Fail) | `1` |
-| `defect_class` | Primary defect category label | `delamination` |
-| `timestamp` | Execution local time | `2026-06-27T08:00:00Z` |
+`data/raw/`, `data/processed/`, and the thermal/height columns in `sample_metadata.csv` describe an earlier multimodal layout. The current RGB detector reads CoatingVision optical images. Thermal and profilometry remain simulated adapters.
