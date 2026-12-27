@@ -1,36 +1,49 @@
 # SecureCoating-Vision
 
-SecureCoating-Vision inspects battery-electrode coating images and returns PASS, REJECT, or HOLD only when the evidence is sufficient.
+AI-assisted battery electrode inspection, defect detection, and traceable quality decisions.
 
 [中文说明](README_CN.md)
 
-**SecureCoating-Vision: Evidence-Gated Multimodal AI for Battery Electrode Inspection and Traceable Quality Decisions**  
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white">
+  <img alt="ONNX" src="https://img.shields.io/badge/ONNX-Runtime-005CED?logo=onnx&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/License-AGPL--3.0-blue">
+</p>
+
+Registered title: SecureCoating-Vision: Evidence-Gated Multimodal AI for Battery Electrode Inspection and Traceable Quality Decisions  
 Evidence-Gated Multimodal Inspection for Battery Electrode Manufacturing
 
 ## Excellence Award 2026
 
-The project received the Excellence Award (优秀奖), Group 02, in Track 4 at the 2026 Global AI + Materials Innovation Application Competition. Team 71: Trinh Hoang Tu, HUFLIT.
+**2026 Global AI + Materials Innovation Application Competition**  
+Track 4: AI + Materials Testing and Characterization
 
-![Excellence Award announcement, Group 02](docs/images/excellence-award-display.jpg)
-
-Original evidence: [`excellence-award.jpg`](excellence-award.jpg). Sources: [Tsinghua closing report](https://www.tsinghua.edu.cn/info/1177/128554.htm), [HUFLIT announcement](https://huflit.edu.vn/en/tin-tuc/huflit-student-wins-ai-award-at-tsinghua-university/). Later maintenance is separate from this result.
-
-## Competition Organizers
+### Competition Organizers
 
 Organizers listed in the [official contest record](https://mselab.tsinghua.edu.cn/competitions/contest/1):
 
 - Tsinghua University School of Materials Science and Engineering
 - Peking University School of Materials Science and Engineering
-- Beihang University, Beijing Institute of Technology, and University of Science and Technology Beijing materials schools
-- Tsinghua Weiyang, Weixian, Wuqiong, and Ziqiang colleges
+
+<p align="center">
+Beihang University · Beijing Institute of Technology · University of Science and Technology Beijing<br>
+Tsinghua Weiyang, Weixian, Wuqiong, and Ziqiang Colleges
+</p>
 
 This list records the organizers only. It does not imply sponsorship, endorsement, affiliation, or partnership.
+
+![Excellence Award announcement, Group 02](docs/images/excellence-award-display.jpg)
+
+The project received the Excellence Award (优秀奖), Group 02. Team 71: Trinh Hoang Tu, HUFLIT.
+
+Original evidence: [`excellence-award.jpg`](excellence-award.jpg). Sources: [Tsinghua closing report](https://www.tsinghua.edu.cn/info/1177/128554.htm), [HUFLIT announcement](https://huflit.edu.vn/en/tin-tuc/huflit-student-wins-ai-award-at-tsinghua-university/). Later maintenance is separate from this result.
 
 ## Demo
 
 ![Optical inspection replay](reports/defense_gifs/rgb_hold_replay.gif)
 
-The dashboard reads one API snapshot and shows the image, published evidence, and gated decision.
+The dashboard reads one API snapshot and shows the image, published evidence, and a gated PASS, REJECT, or HOLD decision.
 
 ## What the project does
 
@@ -71,11 +84,11 @@ Research prototype only. Not factory-qualified. No safety-rated E-stop. No vendo
 
 ## Snapshots
 
+- Published release: [v2.2.0](https://github.com/thtcsec/securecoating-vision/releases/tag/v2.2.0).
 - Original submission commit `a32efd48dc83` (2026-09-18) is no longer in rewritten public history.
-- Local tag `competition-2026-reconstructed` marks reconstructed, redacted commit `7f9a5b0`. It is not the original submission.
+- Public tag [`competition-2026-reconstructed`](https://github.com/thtcsec/securecoating-vision/releases/tag/competition-2026-reconstructed) marks reconstructed, redacted commit `7f9a5b0`. It is not the original submission. Archive branch: [`archive/competition-2026`](https://github.com/thtcsec/securecoating-vision/tree/archive/competition-2026).
 - [`reports/test_manifest.json`](reports/test_manifest.json) still records the 2026-09-08 snapshot at `7073fa4`.
-- Local validation on 2026-12-27: 287 passed, 0 skipped. See [CHANGELOG.md](CHANGELOG.md).
-- Published GitHub CI for this maintenance branch is recorded after that workflow completes. The previous `main` result was 279 passed, 7 expected skips.
+- Local validation on 2026-12-27: 287 passed, 0 skipped. Published CI on `main`: 280 passed, 7 expected skips. See [CHANGELOG.md](CHANGELOG.md).
 
 <!-- TEST_MANIFEST:START -->
 Historical software record: [reports/test_manifest.json](reports/test_manifest.json). Local compute provenance: [reports/local_compute_environment.json](reports/local_compute_environment.json). These files do not prove factory performance or production qualification.
