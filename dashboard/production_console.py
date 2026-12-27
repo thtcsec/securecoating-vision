@@ -838,7 +838,7 @@ def _render_dataset_view(catalog: Dict[str, Any], api_client: Any) -> None:
     if st.session_state.get("dataset_class_filter_applied") != class_flag:
         st.session_state["dataset_class_filter_applied"] = class_flag
         st.session_state.pop("dataset_gallery_catalog_cache", None)
-        st.session_state["dataset_page"] = 1
+        st.session_state["dataset_gallery_page"] = 1
 
     gallery_page_size = 12
     gallery_catalog_cache = st.session_state.setdefault("dataset_gallery_catalog_cache", {})

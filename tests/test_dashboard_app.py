@@ -227,6 +227,48 @@ class FakeOperationsClient:
         }
 
 
+class FakePagedDatasetClient(FakeOperationsClient):
+    """Paged gallery fixture with distinct filenames per class filter."""
+
+    TOTALS = {
+        None: 36,
+        "Surface_Crack": 24,
+        "Delamination": 24,
+        "Pinhole": 24,
+        "unclassified": 24,
+        "none": 24,
+    }
+    catalog_calls = []
+
+    def dataset_catalog(self, offset=0, limit=24, class_flag=None):
+        total = int(self.TOTALS.get(class_flag, 24))
+        prefix = class_flag or "all"
+        returned = max(0, min(int(limit), total - int(offset)))
+        items = [
+            {
+                "filename": f"{prefix}_{int(offset) + index:02d}.jpg",
+                "published_classes": [class_flag] if class_flag else ["Surface_Crack"],
+                "has_published_classes": True,
+            }
+            for index in range(returned)
+        ]
+        type(self).catalog_calls.append(
+            {"offset": int(offset), "limit": int(limit), "class_flag": class_flag}
+        )
+        payload = super().dataset_catalog(offset=offset, limit=limit, class_flag=class_flag)
+        payload.update(
+            {
+                "total": total,
+                "offset": int(offset),
+                "limit": int(limit),
+                "returned": returned,
+                "items": items,
+                "class_flag": class_flag,
+            }
+        )
+        return payload
+
+
 class TestDashboardApp(unittest.TestCase):
     def test_production_console_refreshes_authoritative_snapshot(self):
         source = (ROOT / "dashboard" / "app.py").read_text(encoding="utf-8")
@@ -352,6 +394,70 @@ class TestDashboardApp(unittest.TestCase):
             self.assertIn("Sensors and model", diagnose_markdown)
             self.assertIn("Throughput evidence", diagnose_markdown)
             self.assertIn("Views stay on this rail", diagnose_captions)
+
+    def test_dataset_filter_change_resets_gallery_pagination(self):
+        FakePagedDatasetClient.catalog_calls = []
+        with patch.dict(
+            os.environ,
+            {
+                "SECURECOATING_ENV": "production",
+                "SECURECOATING_DASHBOARD_SANDBOX": "false",
+                "SECURECOATING_API_URL": "http://127.0.0.1:1",
+            },
+            clear=False,
+        ), patch("dashboard.api_client.InspectionApiClient", FakePagedDatasetClient):
+            app = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=60)
+            app.run()
+            self.assertEqual(list(app.exception), [])
+
+            app.radio(key="ops_view").set_value("Dataset")
+            app.run()
+            self.assertEqual(list(app.exception), [])
+            dataset_markdown = " ".join(item.value for item in app.markdown)
+            self.assertIn("Page <b>1</b>", dataset_markdown)
+            self.assertEqual(app.session_state["dataset_gallery_page"], 1)
+            focus = app.selectbox(key="dataset_focus_select")
+            self.assertEqual(focus.value, "all_00.jpg")
+            self.assertIn("all_00.jpg", focus.options)
+            self.assertNotIn("all_12.jpg", focus.options)
+
+            next_page = next(item for item in app.button if item.label == "Next")
+            next_page.click()
+            app.run()
+            self.assertEqual(list(app.exception), [])
+            dataset_markdown = " ".join(item.value for item in app.markdown)
+            self.assertIn("Page <b>2</b>", dataset_markdown)
+            self.assertEqual(app.session_state["dataset_gallery_page"], 2)
+            focus = app.selectbox(key="dataset_focus_select")
+            self.assertEqual(focus.value, "all_12.jpg")
+            self.assertIn("all_12.jpg", focus.options)
+            self.assertNotIn("all_00.jpg", focus.options)
+
+            app.selectbox(key="dataset_class_filter").set_value("Delamination")
+            app.run()
+            self.assertEqual(list(app.exception), [])
+            dataset_markdown = " ".join(item.value for item in app.markdown)
+            self.assertIn("Page <b>1</b>", dataset_markdown)
+            self.assertNotIn("Page <b>2</b>", dataset_markdown)
+            self.assertEqual(app.session_state["dataset_gallery_page"], 1)
+            self.assertEqual(app.session_state["dataset_class_filter"], "Delamination")
+            focus = app.selectbox(key="dataset_focus_select")
+            self.assertEqual(focus.value, "Delamination_00.jpg")
+            self.assertIn("Delamination_00.jpg", focus.options)
+            self.assertNotIn("Delamination_12.jpg", focus.options)
+            self.assertNotIn("all_12.jpg", focus.options)
+            self.assertTrue(
+                any(
+                    call["class_flag"] == "Delamination" and call["offset"] == 0
+                    for call in FakePagedDatasetClient.catalog_calls
+                )
+            )
+            self.assertFalse(
+                any(
+                    call["class_flag"] == "Delamination" and call["offset"] == 12
+                    for call in FakePagedDatasetClient.catalog_calls
+                )
+            )
 
     def test_dashboard_renders_without_exceptions_in_explicit_sandbox(self):
         with tempfile.TemporaryDirectory() as directory, patch.dict(
