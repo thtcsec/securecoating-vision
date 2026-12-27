@@ -34,30 +34,22 @@ import asyncio
 import base64
 import hashlib
 import json
-import csv
 import threading
 from pathlib import Path
 from datetime import datetime, timezone
-from io import BytesIO
 from urllib.parse import urlsplit
 import yaml
 import logging
 import uvicorn
 from fastapi import FastAPI, HTTPException, BackgroundTasks, UploadFile, File, Form, Request, Query
 from fastapi.middleware.cors import CORSMiddleware
-from starlette.datastructures import MutableHeaders
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse, Response
-from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any, Literal
 import numpy as np
 import cv2
-from PIL import Image, UnidentifiedImageError
-
-# Preserve Pillow's safety-checking opener before Ultralytics installs its HEIF
-# convenience wrapper, which otherwise retries unsafe headers as optional HEIF.
-_PIL_IMAGE_OPEN = Image.open
+from PIL import Image
 
 # Configure logging
 logging.basicConfig(
@@ -71,6 +63,37 @@ SRC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 PROJECT_ROOT = os.path.dirname(SRC_DIR)
+# Import upload validation before inference so Pillow's safety opener is captured
+# before Ultralytics installs its HEIF convenience wrapper.
+from api.uploads import (  # noqa: E402
+    ALLOWED_IMAGE_FORMATS,
+    ALLOWED_IMAGE_MIME_TYPES,
+    MAX_IMAGE_PIXELS,
+    MAX_REQUEST_SIZE,
+    MAX_UPLOAD_SIZE,
+    _decode_upload,
+    _read_upload_limited,
+)
+from api.schemas import HealthResponse, InspectionResponse  # noqa: E402
+from api.middleware import (  # noqa: E402
+    RequestBodyLimitMiddleware,
+    SecurityHeadersMiddleware,
+)
+from api.image_ops import (  # noqa: E402
+    _AI_OVERLAY_COLORS,
+    _attach_confidences,
+    _bounded_preview,
+    _draw_ai_overlay,
+    _encode_artifact_jpeg,
+    _published_label_heatmap,
+    render_model_input_preview,
+)
+from api.dataset_files import (  # noqa: E402
+    CLASSIFICATION_FLAG_COLUMNS,
+    _parse_classification_csv,
+    _safe_dataset_basename,
+    _scan_image_names,
+)
 from inference.predictor import CoatingPredictor
 from inference.postprocess import extract_defects_from_mask, grade_coating
 from inference.sensor_fusion import SensorFusionManager
@@ -258,12 +281,6 @@ COATINGVISION_SEGMENTATION_MASK_DIR = Path(
 COATINGVISION_CLASSIFICATION_LABELS = Path(
     PROJECT_ROOT, "data", "external", "coatingvision", "classification", "labels.csv"
 ).resolve()
-CLASSIFICATION_FLAG_COLUMNS = (
-    "Surface_Crack",
-    "Delamination",
-    "Pinhole",
-    "unclassified",
-)
 FIGSHARE_DOI = "10.6084/m9.figshare.29260121.v1"
 FIGSHARE_URL = f"https://doi.org/{FIGSHARE_DOI}"
 _default_artifact_dir = Path(PROJECT_ROOT, "outputs", "inspection_artifacts").resolve()
@@ -415,61 +432,6 @@ def _authenticate_control_operator(request: Request, claimed_operator_id: str, a
     return credential["operator_id"]
 
 
-def _decode_upload(file_bytes: bytes) -> np.ndarray:
-    """Validate image headers/dimensions before allocating the decoded array."""
-    try:
-        with _PIL_IMAGE_OPEN(BytesIO(file_bytes)) as header:
-            if header.format not in ALLOWED_IMAGE_FORMATS:
-                raise HTTPException(status_code=415, detail="Unsupported image format")
-            width, height = header.size
-            if width <= 0 or height <= 0 or width * height > MAX_IMAGE_PIXELS:
-                raise HTTPException(
-                    status_code=413,
-                    detail="Decoded image dimensions exceed the safety limit",
-                )
-            header.verify()
-    except HTTPException:
-        raise
-    except (UnidentifiedImageError, Image.DecompressionBombError, OSError) as exc:
-        raise HTTPException(status_code=400, detail="Invalid or unsafe image payload") from exc
-
-    arr = np.frombuffer(file_bytes, dtype=np.uint8)
-    image = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    if image is None:
-        raise HTTPException(status_code=400, detail="Could not decode uploaded image")
-    if image.shape[0] * image.shape[1] > MAX_IMAGE_PIXELS:
-        raise HTTPException(status_code=413, detail="Decoded image dimensions exceed the safety limit")
-    return image
-
-
-async def _read_upload_limited(upload: UploadFile) -> bytes:
-    """Read an upload incrementally so the payload limit is enforced before allocation."""
-    if upload.content_type and upload.content_type.lower() not in ALLOWED_IMAGE_MIME_TYPES:
-        raise HTTPException(status_code=415, detail="Unsupported image media type")
-    payload = bytearray()
-    total = 0
-    chunk_size = 1024 * 1024
-    while True:
-        chunk = await upload.read(chunk_size)
-        if not chunk:
-            break
-        total += len(chunk)
-        if total > MAX_UPLOAD_SIZE:
-            raise HTTPException(
-                status_code=413,
-                detail=f"Uploaded image exceeds maximum payload limit of {MAX_UPLOAD_SIZE // (1024 * 1024)}MB."
-            )
-        payload.extend(chunk)
-    return bytes(payload)
-
-
-def _safe_dataset_basename(sample_name: str) -> str:
-    safe_name = os.path.basename(sample_name)
-    if safe_name != sample_name or len(sample_name) > 255:
-        raise HTTPException(status_code=422, detail="sample_name must be a bounded basename")
-    return safe_name
-
-
 def _dataset_search_roots() -> tuple[Path, ...]:
     roots = []
     if COATINGVISION_ARCHIVE_DIR.is_dir():
@@ -478,21 +440,6 @@ def _dataset_search_roots() -> tuple[Path, ...]:
     if demo.is_dir():
         roots.append(demo)
     return tuple(roots)
-
-
-def _scan_image_names(directory: Path, limit: int = 50_000) -> list[str]:
-    names: list[str] = []
-    if not directory.is_dir():
-        return names
-    with os.scandir(directory) as entries:
-        for entry in entries:
-            if entry.is_file() and entry.name.lower().endswith(
-                (".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff")
-            ):
-                names.append(entry.name)
-                if len(names) >= limit:
-                    break
-    return names
 
 
 def _path_stat_token(path: Path) -> str:
@@ -584,28 +531,6 @@ def _store_cached_dataset_view(key: tuple, payload: bytes) -> None:
         _dataset_view_cache[key] = payload
 
 
-def _parse_classification_csv(path: Path) -> Dict[str, List[str]]:
-    mapping: Dict[str, List[str]] = {}
-    if not path.is_file():
-        return mapping
-    try:
-        with path.open(newline="", encoding="utf-8") as handle:
-            reader = csv.DictReader(handle)
-            for row in reader:
-                filename = os.path.basename(str(row.get("file_name") or ""))
-                if not filename or filename != str(row.get("file_name") or ""):
-                    continue
-                flags = [
-                    column
-                    for column in CLASSIFICATION_FLAG_COLUMNS
-                    if str(row.get(column, "")).strip() in {"1", "true", "True"}
-                ]
-                mapping[filename] = flags
-    except (OSError, csv.Error, UnicodeError):
-        return {}
-    return mapping
-
-
 def _classification_labels_by_name() -> Dict[str, List[str]]:
     """Load published CoatingVision multi-label flags. Missing CSV is empty, not invented."""
     global _classification_by_name
@@ -688,110 +613,14 @@ def _synthetic_optical(h: int, w: int, simulate_defect: Optional[str]) -> np.nda
     return optical
 
 
-MAX_UPLOAD_SIZE = max(
-    64 * 1024,
-    min(int(os.environ.get("SECURECOATING_MAX_UPLOAD_BYTES", 10 * 1024 * 1024)), 50 * 1024 * 1024),
-)
-MAX_REQUEST_SIZE = MAX_UPLOAD_SIZE + 1024 * 1024  # bounded multipart envelope overhead
-MAX_IMAGE_PIXELS = max(
-    1,
-    min(int(os.environ.get("SECURECOATING_MAX_IMAGE_PIXELS", 8_000_000)), 50_000_000),
-)
-ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "BMP", "TIFF"}
-ALLOWED_IMAGE_MIME_TYPES = {
-    "image/jpeg", "image/png", "image/bmp", "image/tiff", "application/octet-stream"
-}
 Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
 
-
-class RequestBodyLimitMiddleware:
-    """Bound streamed/chunked request bodies before multipart parsing."""
-
-    def __init__(self, app, max_bytes: int):
-        self.app = app
-        self.max_bytes = int(max_bytes)
-
-    async def __call__(self, scope, receive, send):
-        if scope.get("type") != "http" or scope.get("method") not in {"POST", "PUT", "PATCH"}:
-            await self.app(scope, receive, send)
-            return
-        payload = bytearray()
-        more_body = True
-        while more_body:
-            message = await receive()
-            if message.get("type") == "http.request":
-                payload.extend(message.get("body", b""))
-                if len(payload) > self.max_bytes:
-                    response = JSONResponse(
-                        status_code=413,
-                        content={"detail": "Request body exceeds the configured safety limit"},
-                    )
-                    await response(scope, receive, send)
-                    return
-                more_body = bool(message.get("more_body", False))
-            elif message.get("type") == "http.disconnect":
-                return
-
-        replayed = False
-
-        async def replay_receive():
-            nonlocal replayed
-            if replayed:
-                return {"type": "http.request", "body": b"", "more_body": False}
-            replayed = True
-            return {"type": "http.request", "body": bytes(payload), "more_body": False}
-
-        await self.app(scope, replay_receive, send)
-
-
 app.add_middleware(RequestBodyLimitMiddleware, max_bytes=MAX_REQUEST_SIZE)
-
-
-class SecurityHeadersMiddleware:
-    """Attach defensive response headers, including to early/error responses."""
-
-    def __init__(self, app):
-        self.app = app
-
-    async def __call__(self, scope, receive, send):
-        if scope.get("type") != "http":
-            await self.app(scope, receive, send)
-            return
-
-        async def send_with_security_headers(message):
-            if message.get("type") == "http.response.start":
-                headers = MutableHeaders(scope=message)
-                headers["X-Content-Type-Options"] = "nosniff"
-                headers["X-Frame-Options"] = "DENY"
-                headers["Referrer-Policy"] = "no-referrer"
-                headers["Cache-Control"] = "no-store"
-                headers["Content-Security-Policy"] = (
-                    "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
-                )
-                headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-                headers["Cross-Origin-Resource-Policy"] = "same-site"
-                headers["X-Permitted-Cross-Domain-Policies"] = "none"
-                if scope.get("scheme") == "https":
-                    headers["Strict-Transport-Security"] = (
-                        "max-age=31536000; includeSubDomains"
-                    )
-            await send(message)
-
-        await self.app(scope, receive, send_with_security_headers)
-
-
 app.add_middleware(SecurityHeadersMiddleware)
 
 
 ARTIFACT_VIEWS = ("raw", "mask", "blend", "heatmap", "input", "overlay")
 _ARTIFACT_FILE_SUFFIXES = ("_raw", "_mask", "_blend", "_heatmap", "_input")
-_AI_OVERLAY_COLORS = (
-    (0, 220, 255),
-    (40, 90, 255),
-    (0, 210, 160),
-    (90, 70, 255),
-    (0, 160, 255),
-)
 
 
 def _inspection_artifact_filename(run_id: str, view: str) -> str:
@@ -850,41 +679,10 @@ def _attach_inspection_artifacts(records: list[Dict[str, Any]]) -> None:
         inspection["artifacts"] = artifact_views
 
 
-def _bounded_preview(image: np.ndarray, max_edge: int = 1280) -> np.ndarray:
-    """Return a bounded BGR preview without changing the acquired source array."""
-    height, width = image.shape[:2]
-    scale = min(1.0, max_edge / max(height, width))
-    if scale >= 1.0:
-        return image.copy()
-    return cv2.resize(
-        image,
-        (max(1, int(width * scale)), max(1, int(height * scale))),
-        interpolation=cv2.INTER_AREA,
-    )
-
-
 def _model_input_preview(image: np.ndarray) -> np.ndarray:
     """Render the letterboxed optical tensor geometry used by the YOLO paths."""
     image_size = int(model_config.get("inference", {}).get("imgsz", 640))
-    height, width = image.shape[:2]
-    scale = min(image_size / height, image_size / width)
-    resized_width = max(1, int(width * scale))
-    resized_height = max(1, int(height * scale))
-    resized = cv2.resize(
-        image, (resized_width, resized_height), interpolation=cv2.INTER_LINEAR
-    )
-    canvas = np.full((image_size, image_size, 3), 114, dtype=np.uint8)
-    top = (image_size - resized_height) // 2
-    left = (image_size - resized_width) // 2
-    canvas[top:top + resized_height, left:left + resized_width] = resized
-    return canvas
-
-
-def _encode_artifact_jpeg(image: np.ndarray) -> Optional[bytes]:
-    ok, encoded = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, 88])
-    if not ok or encoded.nbytes > 3 * 1024 * 1024:
-        return None
-    return encoded.tobytes()
+    return render_model_input_preview(image, image_size)
 
 
 def _segmentation_mask_path(sample_name: Optional[str]) -> Optional[Path]:
@@ -919,25 +717,6 @@ def _verified_uploaded_sample_name(filename: Optional[str], payload: bytes) -> O
     if not secrets.compare_digest(source_digest, upload_digest):
         return None
     return safe_name
-
-
-def _published_label_heatmap(raw_preview: np.ndarray, binary: np.ndarray) -> np.ndarray:
-    """Distance-transform heatmap of a published mask. Not model confidence."""
-    distance = cv2.distanceTransform(binary.astype(np.uint8), cv2.DIST_L2, 5)
-    peak = float(distance.max())
-    if peak > 0:
-        normalized = np.clip(distance / peak * 255.0, 0, 255).astype(np.uint8)
-    else:
-        normalized = np.zeros(binary.shape, dtype=np.uint8)
-    colormap = getattr(cv2, "COLORMAP_TURBO", cv2.COLORMAP_JET)
-    heat = cv2.applyColorMap(normalized, colormap)
-    heat[~binary] = 0
-    blended = cv2.addWeighted(raw_preview, 0.42, heat, 0.58, 0)
-    contours, _ = cv2.findContours(
-        binary.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
-    )
-    cv2.drawContours(blended, contours, -1, (255, 255, 255), 1)
-    return blended
 
 
 def _segmentation_evidence(
@@ -980,61 +759,6 @@ def _segmentation_evidence(
         "blend": blend,
         "heatmap": _published_label_heatmap(raw_preview, binary),
     }
-
-
-def _draw_ai_overlay(
-    raw_preview: np.ndarray,
-    defects: list[Dict[str, Any]],
-    seg_mask: Optional[np.ndarray],
-    source_width: int,
-) -> np.ndarray:
-    """Fill predicted regions, then draw boxes. This is model output, not GT."""
-    canvas = raw_preview.copy()
-    scale = canvas.shape[1] / max(1, int(source_width))
-    if seg_mask is not None and getattr(seg_mask, "size", 0):
-        mask_preview = cv2.resize(
-            seg_mask.astype(np.uint8),
-            (canvas.shape[1], canvas.shape[0]),
-            interpolation=cv2.INTER_NEAREST,
-        )
-        class_ids = [int(class_id) for class_id in np.unique(mask_preview) if int(class_id) > 0]
-        for class_id in class_ids:
-            region = mask_preview == class_id
-            if not np.any(region):
-                continue
-            color = _AI_OVERLAY_COLORS[(class_id - 1) % len(_AI_OVERLAY_COLORS)]
-            tint = np.zeros_like(canvas)
-            tint[region] = color
-            canvas[region] = cv2.addWeighted(canvas[region], 0.58, tint[region], 0.42, 0)
-            contours, _ = cv2.findContours(
-                region.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
-            )
-            cv2.drawContours(canvas, contours, -1, color, 2)
-    for defect in defects:
-        bbox = defect.get("bbox") or []
-        if len(bbox) != 4:
-            continue
-        x, y, box_width, box_height = (int(round(float(v) * scale)) for v in bbox)
-        x2 = min(canvas.shape[1] - 1, max(x + 1, x + box_width))
-        y2 = min(canvas.shape[0] - 1, max(y + 1, y + box_height))
-        x = max(0, min(x, canvas.shape[1] - 1))
-        y = max(0, min(y, canvas.shape[0] - 1))
-        cv2.rectangle(canvas, (x, y), (x2, y2), (0, 220, 255), 2)
-        confidence = defect.get("confidence")
-        label = str(defect.get("class_name", "unknown"))
-        if isinstance(confidence, (int, float)):
-            label += f" {confidence:.3f}"
-        cv2.putText(
-            canvas,
-            label,
-            (x, max(18, y - 6)),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.52,
-            (0, 220, 255),
-            1,
-            cv2.LINE_AA,
-        )
-    return canvas
 
 
 def _write_inspection_artifact(
@@ -1310,55 +1034,6 @@ if ENVIRONMENT != "test":
     ).start()
 
 
-def _attach_confidences(defects: list, detections: list) -> list:
-    """Attach confidence only when class and bbox overlap identify the same instance."""
-    if not detections:
-        for d in defects:
-            d.setdefault("confidence", None)
-        return defects
-
-    matched_dets = set()
-    for d in defects:
-        defect_box = d.get("bbox", [])
-        if len(defect_box) != 4:
-            d["confidence"] = None
-            continue
-        dx1, dy1, dw, dh = map(float, defect_box)
-        dx2, dy2 = dx1 + max(0.0, dw), dy1 + max(0.0, dh)
-        d_class = d.get("class_name", "")
-
-        best_conf = None
-        best_iou = 0.0
-        best_idx = -1
-
-        for i, det in enumerate(detections):
-            if i in matched_dets:
-                continue
-            if det.get("class_name", "") != d_class:
-                continue
-
-            box = det.get("box", [0, 0, 0, 0])
-            if len(box) == 4:
-                bx1, by1, bx2, by2 = map(float, box)
-                ix1, iy1 = max(dx1, bx1), max(dy1, by1)
-                ix2, iy2 = min(dx2, bx2), min(dy2, by2)
-                intersection = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
-                union = max(0.0, dw * dh) + max(0.0, (bx2 - bx1) * (by2 - by1)) - intersection
-                iou = intersection / union if union > 0 else 0.0
-                if iou >= 0.10 and iou > best_iou:
-                    best_iou = iou
-                    best_conf = float(det.get("confidence", 0.0))
-                    best_idx = i
-
-        if best_idx >= 0:
-            matched_dets.add(best_idx)
-            d["confidence"] = round(best_conf, 4) if best_conf is not None else None
-        else:
-            d["confidence"] = None
-
-    return defects
-
-
 # --- Initialize Core Engines ---
 # 1. Predictor (real optical detector with PyTorch and ONNX runtimes)
 predictor = CoatingPredictor(model_config)
@@ -1427,44 +1102,6 @@ multi_stage_pipeline = MultiStageIndustrialPipeline(
     fov_width_mm=float(calibration_config["fov_width_mm"]),
     fov_length_m=float(calibration_config["fov_length_m"]),
 )
-
-
-# --- Response Models ---
-class InspectionResponse(BaseModel):
-    part_id: str
-    batch_id: str
-    run_id: str
-    status: str
-    passed: bool
-    reject_reasons: list = Field(default_factory=list)
-    latency_ms: float
-    defects_found: list = Field(default_factory=list)
-    fallback_active: bool
-    system_state: str
-    gate_action: str
-    engine: str
-    model_version: str = "2.0.0"
-    detections: list = Field(default_factory=list)
-    sample_name: Optional[str] = None
-    published_classes: list = Field(default_factory=list)
-
-
-class HealthResponse(BaseModel):
-    model_config = {"protected_namespaces": ()}
-    
-    status: str
-    device: str
-    model_version: str
-    onnx_available: bool
-    yolo_available: bool = False
-    primary_engine: str = "unknown"
-    hardware_profile: str = "unknown"
-    requested_hardware_profile: str = "unknown"
-    inference_precision: str = "unknown"
-    inference_imgsz: int = 0
-    inference_fallback_reason: Optional[str] = None
-    system_state: str
-    sensors: Dict[str, str]
 
 
 # --- Endpoints ---
