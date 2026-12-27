@@ -79,3 +79,7 @@ reports/demo_video/_preview/
 output/
 *.pptx
 !SecureCoating-Vision_Final_Defense_6min.pptx
+
+# Institutional logo files kept locally until usage permission is confirmed
+Tsinghua Materials Science Banner.png
+peking_uni.jpg
