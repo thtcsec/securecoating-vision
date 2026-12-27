@@ -74,7 +74,8 @@ Research prototype only. Not factory-qualified. No safety-rated E-stop. No vendo
 - Original submission commit `a32efd48dc83` (2026-09-18) is no longer in rewritten public history.
 - Local tag `competition-2026-reconstructed` marks reconstructed, redacted commit `7f9a5b0`. It is not the original submission.
 - [`reports/test_manifest.json`](reports/test_manifest.json) still records the 2026-09-08 snapshot at `7073fa4`.
-- Current local tests: 286 passed, 0 skipped. Current CI: 279 passed, 7 expected skips.
+- Local validation on 2026-12-27: 287 passed, 0 skipped. See [CHANGELOG.md](CHANGELOG.md).
+- Published GitHub CI for this maintenance branch is recorded after that workflow completes. The previous `main` result was 279 passed, 7 expected skips.
 
 <!-- TEST_MANIFEST:START -->
 Historical software record: [reports/test_manifest.json](reports/test_manifest.json). Local compute provenance: [reports/local_compute_environment.json](reports/local_compute_environment.json). These files do not prove factory performance or production qualification.

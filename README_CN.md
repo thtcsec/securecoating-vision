@@ -82,7 +82,8 @@ uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --workers 1
 - 原始 2026-09-18 提交 commit `a32efd48dc83` 已不在重写后的公开历史中。
 - 本地标签 `competition-2026-reconstructed` 指向重建且已脱敏的 commit `7f9a5b0`，它不是原始提交。
 - 已跟踪的 [`reports/test_manifest.json`](reports/test_manifest.json) 仍记录 2026-09-08 软件快照，commit `7073fa4`。
-- 当前本地验证：286 通过，0 跳过。当前 CI：279 通过，7 项预期跳过。
+- 2026-12-27 本地验证：287 通过，0 跳过。详见 [CHANGELOG.md](CHANGELOG.md)。
+- 本维护分支的公开 GitHub CI 以该工作流完成后的结果为准。此前 `main` 的结果为 279 通过，7 项预期跳过。
 
 <!-- TEST_MANIFEST:START -->
 当前软件验证快照以 [reports/test_manifest.json](reports/test_manifest.json) 为准。该文件是历史快照，不是当前开发 HEAD。本地计算环境记录见 [reports/local_compute_environment.json](reports/local_compute_environment.json)。这些记录不代表工厂性能、真实 PLC 行为或生产资质。
