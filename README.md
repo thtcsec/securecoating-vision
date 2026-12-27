@@ -23,6 +23,14 @@ Track 4: AI + Materials Testing and Characterization
 
 Organizers listed in the [official contest record](https://mselab.tsinghua.edu.cn/competitions/contest/1):
 
+<p align="center">
+  <img src="docs/images/organizers/tsinghua-mse.png"
+       height="72" alt="Tsinghua University MSE">
+  &nbsp;&nbsp;
+  <img src="docs/images/organizers/peking-university.jpg"
+       height="72" alt="Peking University">
+</p>
+
 - Tsinghua University School of Materials Science and Engineering
 - Peking University School of Materials Science and Engineering
 
@@ -31,7 +39,7 @@ Beihang University · Beijing Institute of Technology · University of Science a
 Tsinghua Weiyang, Weixian, Wuqiong, and Ziqiang Colleges
 </p>
 
-This list records the organizers only. It does not imply sponsorship, endorsement, affiliation, or partnership.
+Institutional logos identify the competition organizers only and do not imply sponsorship, endorsement, affiliation, or partnership with this project.
 
 ![Excellence Award announcement, Group 02](docs/images/excellence-award-display.jpg)
 

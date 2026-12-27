@@ -23,6 +23,14 @@ Evidence-Gated Multimodal Inspection for Battery Electrode Manufacturing
 
 根据 [大赛官方记录](https://mselab.tsinghua.edu.cn/competitions/contest/1)，主办单位为：
 
+<p align="center">
+  <img src="docs/images/organizers/tsinghua-mse.png"
+       height="72" alt="Tsinghua University MSE">
+  &nbsp;&nbsp;
+  <img src="docs/images/organizers/peking-university.jpg"
+       height="72" alt="Peking University">
+</p>
+
 - 清华大学材料学院
 - 北京大学材料科学与工程学院
 
@@ -31,7 +39,7 @@ Evidence-Gated Multimodal Inspection for Battery Electrode Manufacturing
 清华大学未央书院、为先书院、无穹书院、自强书院
 </p>
 
-此处仅记录主办单位，不表示赞助、背书、隶属关系或科研合作。
+机构标识仅用于标明大赛主办单位，不表示对本项目的赞助、背书、隶属关系或科研合作。
 
 ![优秀奖现场屏，第 02 组](docs/images/excellence-award-display.jpg)
 
