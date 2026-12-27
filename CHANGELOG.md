@@ -1,13 +1,19 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 — unreleased
 
-Documentation cleanup for post-competition maintenance. No source, model, or dependency changes.
+Post-competition maintenance release. This version improves repository documentation and maintainability. It does not retrain models, change benchmarks, migrate the database, change dependencies, change industrial safety behavior, or expand the product.
 
-- Rewrote `README.md` and `README_CN.md`.
-- Added short project citation, contribution, and security notes.
-- Updated `data/README.md` to match the actual data layout.
-- Created local reconstructed archive references. They are not published.
+- Simplified `README.md` and `README_CN.md`, and updated the short citation, contribution, security, and data notes.
+- Preserved a reconstructed, redacted competition archive locally. The archive is not a byte-identical original submission.
+- Extracted API helpers while keeping `src.api.main:app` and the public OpenAPI contract.
+- Split production console views without changing dashboard behavior.
+- Fixed dataset gallery pagination so a class-filter change returns the gallery to the first page.
+- Improved repository maintainability without rewriting the remaining industrial, inference, or fail-safe modules.
+
+Local validation for this preparation: 287 passed, 0 skipped, 0 failed, after the dataset pagination regression test was added.
+
+Published GitHub CI for this branch has not completed. The previous published `origin/main` result remains 279 passed, 7 expected skips, 0 failed.
 
 ## Snapshot notes
 
@@ -15,8 +21,6 @@ Documentation cleanup for post-competition maintenance. No source, model, or dep
 - Reconstructed and redacted archive commit: `7f9a5b0b8538bb97f79424d29f76a2adc9eefadf`. Local branch `archive/competition-2026` and tag `competition-2026-reconstructed` point here. This is not a byte-identical original submission.
 - Tracked test manifest snapshot: `7073fa4efbd7cdce4bc1cf8d4bd5cbb432a56d70` (2026-09-08). Historical metrics and this manifest were left unchanged.
 - Current development base: `b55512bd2eb9fb7fe1c4e8375a65dd3b2ac7e68c`.
-- Current local tests: 286 passed, 0 skipped, 0 failed.
-- Current CI: 279 passed, 7 expected skips, 0 failed.
 
 ## 2.0.0 — 2026-09-08
 
